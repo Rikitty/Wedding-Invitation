@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wedding invitation</title>
-<meta name="claude:search" content="A wedding invitation website for Rachelle and Mitch, with a civil ceremony at Quezon City Hall and a reception at Pino Restaurant, that opens from a sealed envelope, with a scratch-to-reveal save the date, add-to-calendar links, their story with a cute chibi couple, a polaroid gallery, illustrated ceremony and reception cards with the day's schedule, the parents of the bride and groom, a boarding-pass travel ticket, a cash gift card, travel and FAQ, an RSVP reply card, a couple-only guest list with a 50-seat counter and CSV export, and a guestbook of messages to the couple. Burgundy and blush pink with gold line art, roses and a floral arch, like a letterpress wedding suite.">
+<meta name="claude:search" content="A wedding invitation website for Rachelle and Mitch, with a civil ceremony at Quezon City Hall and a reception at Pino Restaurant, that opens from a sealed envelope, with a scratch-to-reveal save the date, add-to-calendar links, their story with a cute cartoon portrait of the couple, a polaroid gallery, illustrated ceremony and reception cards with the day's schedule, the parents of the bride and groom, a boarding-pass travel ticket, a cash gift card, travel and FAQ, an RSVP reply card, a couple-only guest list with a 50-seat counter and CSV export, and a guestbook of messages to the couple. Burgundy and blush pink with gold line art, roses and a floral arch, like a letterpress wedding suite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -56,7 +56,6 @@ nav .links a:hover{color:#fff}
 .btn.dark{background:var(--bur);color:#fff1ee;box-shadow:0 0 0 1px var(--gold)}
 .btn.dark:hover{background:var(--bur2)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.sample{font-size:13px;color:#e9b9b6;padding:22px 0 34px;position:relative}
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:center}
 .portrait{width:100%;max-width:440px;justify-self:center;aspect-ratio:1}
 .story .head{text-align:left}.story .head svg{margin-left:0}.story .lede{margin-left:0}
@@ -153,20 +152,11 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 .seal{left:50%;top:62%;translate:-50% -50%;width:clamp(62px,15vw,78px);aspect-ratio:1;border-radius:50%;z-index:4;background:radial-gradient(circle at 35% 30%,#a8304c,#5a1020 60%,#3d0a15);color:#f6d6d3;font:clamp(24px,5vw,30px)/1 "Pinyon Script",cursive;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.4),inset 0 0 0 5px rgba(0,0,0,.12);transition:opacity .3s,transform .3s}
 .env:hover .seal{transform:scale(1.06)}
 .stage{width:min(94vw,560px);aspect-ratio:400/260;display:block}
-.who{transition:transform 3s cubic-bezier(.35,.1,.3,1)}
-.stage .bride{transform:translateX(-260px)}
-.stage .groom{transform:translateX(260px)}
-.s-walk .who,.s-hold .who,.s-love .who{transform:none}
-.s-walk .bob{animation:bob .42s ease-in-out infinite alternate}
-@keyframes bob{to{transform:translateY(-4px)}}
-.leg{transform-origin:0 0}
-.s-walk .l1{animation:stride .42s ease-in-out infinite alternate}
-.s-walk .l2{animation:stride .42s ease-in-out infinite alternate-reverse}
-@keyframes stride{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
-.arm{transform-origin:0 0;transition:transform .7s ease-out}
-.s-hold .armB,.s-love .armB{transform:rotate(-40deg)}
-.s-hold .armG,.s-love .armG{transform:rotate(40deg)}
-.love{opacity:0;transform-origin:200px 50px;transform:scale(.2)}
+.medal{transform-origin:200px 136px;transform:scale(0) rotate(-25deg);opacity:0}
+.s-walk .medal,.s-love .medal{transform:none;opacity:1;transition:transform 1.2s cubic-bezier(.3,1.45,.5,1),opacity .4s}
+.s-love .medal{animation:sway 3s ease-in-out .2s infinite alternate}
+@keyframes sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg) scale(1.02)}}
+.love{opacity:0;transform-origin:322px 56px;transform:scale(.2)}
 .s-love .love{opacity:1;transform:scale(1);transition:transform .6s cubic-bezier(.3,1.7,.5,1),opacity .3s}
 .s-love .mini{animation:rise 1.6s ease-out infinite}
 .s-love .m2{animation-delay:.4s}.s-love .m3{animation-delay:.8s}
@@ -240,7 +230,7 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 .gcard p{margin:0;font-size:14px}
 @media(max-width:760px){.know{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.parents{grid-template-columns:minmax(0,1fr)}.rings{margin:0 auto;order:-1}.pass{grid-template-columns:minmax(0,1fr)}.pstub{border-left:0;border-top:2px dashed #e3b2ae;flex-direction:row;flex-wrap:wrap;justify-content:space-between}.pstub>small:last-child{flex-basis:100%}.bars{height:40px}.pairs{grid-template-columns:minmax(0,1fr)}.pairs span:nth-child(n){text-align:center}}
-@media(prefers-reduced-motion:reduce){.eflap,.eletter,.intro,.sc canvas,.who,.arm{transition:none}.intro.s-env .env{animation:none}}
+@media(prefers-reduced-motion:reduce){.eflap,.eletter,.intro,.sc canvas,.medal{transition:none;animation:none}.intro.s-env .env{animation:none}}
 .petal{animation:fall 16s linear infinite}
 @keyframes fall{from{transform:translate(0,-30px) rotate(0)}to{transform:translate(40px,540px) rotate(320deg)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.petal{animation:none;display:none}.gal figure{transition:none}}
@@ -258,13 +248,6 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 .seal{border-radius:46% 54% 51% 49%/53% 47% 53% 47%;background:radial-gradient(circle at 36% 30%,#c44a66 0,#8f2140 30%,#5e1022 65%,#3a0812);color:#e3a2af;text-shadow:-1px -1px 0 rgba(0,0,0,.55),1px 1px 0 rgba(255,190,200,.35);box-shadow:0 5px 10px rgba(0,0,0,.45),inset 0 0 0 5px rgba(0,0,0,.16),inset 3px 4px 6px rgba(255,255,255,.22),inset -4px -5px 8px rgba(0,0,0,.4)}
 .seal::before{content:"";position:absolute;inset:15%;border-radius:50%;border:1.5px solid rgba(0,0,0,.3);box-shadow:inset 1px 1px 0 rgba(255,255,255,.15),1px 1px 0 rgba(255,255,255,.1)}
 .msg::before{border-radius:46% 54% 51% 49%/53% 47% 53% 47%;background:radial-gradient(circle at 36% 30%,#c44a66 0,#8f2140 30%,#5e1022 65%,#3a0812);color:#e3a2af;text-shadow:-1px -1px 0 rgba(0,0,0,.5);box-shadow:0 3px 6px rgba(0,0,0,.35),inset 0 0 0 3px rgba(0,0,0,.18),inset 2px 2px 3px rgba(255,255,255,.2)}
-.head{transform-box:fill-box;transform-origin:50% 100%;transition:transform .6s}
-.s-love .bride .head,.portrait .bride .head{transform:rotate(7deg)}
-.s-love .groom .head,.portrait .groom .head{transform:rotate(-7deg)}
-.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
-.groom .eyes{animation-delay:1.3s}
-@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
-@media(prefers-reduced-motion:reduce){.eyes{animation:none}.head{transition:none}}
 .ent h3{color:var(--bur)}
 .tag{color:var(--bur)}
 :root[data-theme=dark] .ent h3,:root[data-theme=dark] .tag{color:var(--rose)}
@@ -330,9 +313,6 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 .say{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:22px;line-height:1.3;border-left:2px solid var(--gold);padding-left:14px}
 .promise{font-family:"Pinyon Script",cursive;font-size:clamp(38px,6vw,52px);line-height:1.15;text-align:center;margin-top:18px!important;max-width:none!important}
 @media(max-width:600px){.chapters li{grid-template-columns:minmax(0,1fr)}.chapters::before{display:none}.chapters .ic{position:static;margin:0 auto -34px;z-index:1;box-shadow:0 0 0 6px var(--bg)}.cbody{padding-top:44px}.cnum,.cbody h3,.cdate{text-align:center}}
-.happy{display:none}
-.s-love .stage .happy{display:inline}
-.s-love .stage .eyes{display:none}
 .eletter{background:#fffdfb;background-image:var(--grain)}
 .invcard{display:none;position:relative;width:min(92vw,440px);background:#fffdfb;background-image:var(--grain);color:#4a0d1a;border-radius:6px;padding:clamp(28px,6vw,44px) clamp(20px,5vw,36px);box-shadow:0 30px 60px rgba(0,0,0,.45);text-align:center;outline:1.5px solid #c9a15a;outline-offset:-10px;overflow:hidden}
 .invcard::after{content:"";position:absolute;inset:15px;border:.6px solid #d8b26a;border-radius:3px;pointer-events:none}
@@ -410,7 +390,7 @@ footer svg{width:200px;height:40px;color:var(--gold)}
       <div class="inames"><span>Rachelle</span><em>&amp;</em><span>Mitch</span></div>
       <p class="ismall">joyfully invite you to celebrate<br>the beginning of their forever</p>
       <div class="idate"><span>Friday</span><b>12</b><span>February</span></div>
-      <p class="iyear">2027 · three o'clock in the afternoon</p>
+      <p class="iyear">2027 · half past one in the afternoon</p>
       <svg class="idiv" viewBox="0 0 170 34" aria-hidden="true"><use href="#sprig"/></svg>
       <p class="iplace"><b>Quezon City Hall</b>Reception to follow at Pino Restaurant,<br>UP Teacher's Village, Quezon City</p>
       <button class="btn dark" id="enterBtn" type="button">Open our wedding website</button>
@@ -418,64 +398,14 @@ footer svg{width:200px;height:40px;color:var(--gold)}
   </div>
 </div>
 <script>
-{const SB='#f6caae',SG='#e0a682',HB='#5a2a1c',HG='#2a1410';
- const bud=(x,y,r,c,d)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><path d="M${x-r*.5} ${y} a${r*.5} ${r*.5} 0 1 1 ${r*.7} ${r*.25}" fill="none" stroke="${d}" stroke-width="1"/>`;
- const OL='#3b1a14';
- const limb=(d,c,w)=>`<path d="${d}" stroke="${OL}" stroke-width="${w+3}" stroke-linecap="round" fill="none"/><path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
- const sp=(x,y,s,c='#fff6dc')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -6 L1.4 -1.4 L6 0 L1.4 1.4 L0 6 L-1.4 1.4 L-6 0 L-1.4 -1.4Z" fill="${c}"/>`;
- const eyes=(y,lash)=>{const e=x=>`<ellipse cx="${x}" cy="${y}" rx="6.2" ry="7.8" fill="#2b1410"/><ellipse cx="${x}" cy="${y+2.6}" rx="4.6" ry="4.4" fill="#7a3b2e"/><circle cx="${x+2}" cy="${y-3}" r="2.8" fill="#fff"/><circle cx="${x-2.4}" cy="${y+3.4}" r="1.3" fill="#fff"/><circle cx="${x+3.2}" cy="${y+3}" r=".7" fill="#fff"/>`;
-   return `<g class="eyes">${e(-12)}${e(12)}</g>`+(lash?`<path d="M-18 ${y-5} l-3.6 -2.6 M-18.6 ${y-1.6} l-4 -.6 M18 ${y-5} l3.6 -2.6 M18.6 ${y-1.6} l4 -.6" stroke="${OL}" stroke-width="1.6" stroke-linecap="round"/>`:'')+
-   `<g class="happy"><path d="M-18 ${y+1} q6 -8 12 0 M6 ${y+1} q6 -8 12 0" stroke="${OL}" stroke-width="2.4" stroke-linecap="round" fill="none"/></g>`};
- const cheeks=y=>`<ellipse cx="-21" cy="${y}" rx="6.5" ry="4" fill="#ff8fa3" opacity=".55"/><ellipse cx="21" cy="${y}" rx="6.5" ry="4" fill="#ff8fa3" opacity=".55"/><path d="M-24 ${y-1} l-2 3 M-20.5 ${y-1} l-2 3 M-17 ${y-1} l-2 3 M18 ${y-1} l-2 3 M21.5 ${y-1} l-2 3 M25 ${y-1} l-2 3" stroke="#f0607a" stroke-width="1" stroke-linecap="round" opacity=".7"/>`;
- const hearts=(pts,c)=>pts.map(([x,y])=>`<path transform="translate(${x} ${y}) scale(.18)" d="M0 0 c-10 -14 -32 -4 -20 13 l20 18 l20 -18 c12 -17 -10 -27 -20 -13Z" fill="${c}"/>`).join('');
- const bride=j=>`<g class="bob"><ellipse cx="0" cy="229" rx="44" ry="4.5" fill="#1a0207" opacity=".3"/>
-<path d="M-20 90 Q-58 150 -52 224 Q-30 220 -14 150Z" fill="#fff" opacity=".62" stroke="#ead2ce" stroke-width="1"/>
-<path d="M-14 162 Q-42 198 -46 224 Q0 235 46 224 Q42 198 14 162Z" fill="url(#dressG)" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
-<path d="M-44 222 ${'q4 5 8 0 '.repeat(11)}" fill="none" stroke="#e8a5a5" stroke-width="1.6"/>
-${hearts([[-22,198],[-4,210],[14,190],[26,212],[-30,214],[2,180]],'#f4b8bf')}
-<path d="M-12 144 Q0 139 12 144 L14 164 H-14Z" fill="#fffdfb" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
-<rect x="-15" y="159" width="30" height="6" rx="3" fill="#e8a5a5" stroke="${OL}" stroke-width="1.5"/><path d="M0 162 l-8 -5 v10Z M0 162 l8 -5 v10Z" fill="#c96f78" stroke="${OL}" stroke-width="1.3" stroke-linejoin="round"/><circle cy="162" r="2.2" fill="#e8a5a5" stroke="${OL}" stroke-width="1"/>
-${limb('M-12 150 Q-20 160 -18 168','#f6caae',5.5)}
-<g transform="translate(-18 175)"><path d="M-3 3 L-1 18 M3 3 L2 18" stroke="#5e6e4f" stroke-width="2.2"/><path d="M-10 3 q-6 2 -8 -4 M10 3 q6 2 8 -4" stroke="#7d8f6a" stroke-width="3.4" stroke-linecap="round" fill="none"/>
-<circle cx="-5.5" cy="-1" r="6" fill="#f6d6d3" stroke="${OL}" stroke-width="1.4"/><circle cx="5.5" cy="0" r="6" fill="#e8a5a5" stroke="${OL}" stroke-width="1.4"/><circle cx="0" cy="-7" r="6.5" fill="#9e2a44" stroke="${OL}" stroke-width="1.4"/><path d="M-3 -7 a3 3 0 1 1 4 1" stroke="#f6d6d3" fill="none" stroke-width="1.2"/></g>
-<g class="head">
-<path d="M-35 112 Q-37 74 0 74 Q37 74 35 112 Q38 148 24 158 L-24 158 Q-38 148 -35 112Z" fill="${HB}" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
-<rect x="-5" y="138" width="10" height="9" fill="#f6caae" stroke="${OL}" stroke-width="1.5"/>
-<circle cx="0" cy="112" r="32" fill="#f6caae" stroke="${OL}" stroke-width="2"/>
-<path d="M-33 114 Q-32 78 0 78 Q32 78 33 114 Q26 96 12 92 Q8 103 -2 96 Q-18 98 -33 114Z" fill="${HB}" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
-<path d="M-33 110 Q-38 138 -29 152 Q-27 130 -29 114Z M33 110 Q38 138 29 152 Q27 130 29 114Z" fill="${HB}" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M-20 86 Q-6 80 8 83" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round" fill="none"/>
-<path d="M-19 104 q6 -3 11 -1 M8 103 q6 -2 11 1" stroke="${OL}" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-${eyes(118,1)}${cheeks(129)}<path d="M-1.2 124.5 q1.2 1 2.4 0" stroke="#c98068" stroke-width="1.3" stroke-linecap="round" fill="none"/>
-<path d="M-6 129 Q0 137 6 129 Q0 131 -6 129Z" fill="#b8344e" stroke="${OL}" stroke-width="1.4" stroke-linejoin="round"/><path d="M-3 132.5 Q0 135 3 132.5" fill="#ff8fa3"/>
-${[[-25,92,6,'#f6d6d3'],[-13,82,6,'#e8a5a5'],[0,79,6.6,'#fff1ee'],[13,82,6,'#e8a5a5'],[25,92,6,'#f6d6d3']].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${OL}" stroke-width="1.3"/><path d="M${x-2.5} ${y} a2.5 2.5 0 1 1 3.4 .8" stroke="#c96f78" fill="none" stroke-width="1"/>`).join('')}
-<path d="M-31 98 l-5 -4 M31 98 l5 -4" stroke="#7d8f6a" stroke-width="3" stroke-linecap="round"/>${sp(30,76,.55)}</g>
-<g transform="translate(12 150)"><g class="arm armB"${j?' transform="rotate(-40)"':''}>${limb('M0 0 L0 26','#f6caae',5.5)}</g></g></g>`;
- const leg=(x,c)=>`<g transform="translate(${x} 194)"><g class="leg ${c}"><path d="M-5.5 0 H5.5 V27 H-5.5Z" fill="#2a0810" stroke="${OL}" stroke-width="1.6"/><path d="M-7 25 H6 Q12 25 12 30 V33 H-7Z" fill="#120307" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 28 h6" stroke="#fff" stroke-opacity=".4" stroke-width="1.4" stroke-linecap="round"/></g></g>`;
- const groom=j=>`<g class="bob"><ellipse cx="0" cy="229" rx="28" ry="4.5" fill="#1a0207" opacity=".3"/>${leg(-7,'l1')}${leg(7,'l2')}
-<path d="M-19 149 Q-22 175 -19 198 H19 Q22 175 19 149 Q0 142 -19 149Z" fill="url(#suitG)" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
-<path d="M-7 146 L0 168 L7 146Z" fill="#fffaf8" stroke="${OL}" stroke-width="1.4" stroke-linejoin="round"/>
-<path d="M-7 146 L0 168 L-12 156Z M7 146 L0 168 L12 156Z" fill="#3d0a15" stroke="${OL}" stroke-width="1.4" stroke-linejoin="round"/>
-<path d="M-8 148 L0 152 L8 148 V156 L0 152 L-8 156Z" fill="#26080f" stroke="${OL}" stroke-width="1.2" stroke-linejoin="round"/><circle cy="152" r="1.8" fill="#4a0d1a"/>
-<circle cx="0" cy="178" r="1.8" fill="#d8b26a" stroke="${OL}" stroke-width=".8"/><circle cx="0" cy="187" r="1.8" fill="#d8b26a" stroke="${OL}" stroke-width=".8"/>
-<circle cx="-12" cy="161" r="4.2" fill="#f6d6d3" stroke="${OL}" stroke-width="1.2"/><path d="M-14 161 a2 2 0 1 1 2.6 .6" stroke="#c96f78" fill="none" stroke-width="1"/><path d="M-9 165 l3 3" stroke="#7d8f6a" stroke-width="2.4" stroke-linecap="round"/>
-${limb('M16 152 Q23 166 21 180','#6b1426',8)}<circle cx="21" cy="184" r="4.4" fill="#e0a682" stroke="${OL}" stroke-width="1.5"/>
-<g class="head"><rect x="-5" y="136" width="10" height="11" fill="#e0a682" stroke="${OL}" stroke-width="1.5"/>
-<circle cx="-32" cy="114" r="6" fill="#e0a682" stroke="${OL}" stroke-width="1.8"/><circle cx="32" cy="114" r="6" fill="#e0a682" stroke="${OL}" stroke-width="1.8"/><path d="M-33 112 q2 2 0 4 M33 112 q-2 2 0 4" stroke="#c98068" fill="none"/>
-<circle cx="0" cy="110" r="32" fill="#e0a682" stroke="${OL}" stroke-width="2"/>
-<path d="M-33 108 Q-36 72 -4 73 Q32 70 34 104 Q28 90 15 88 Q19 98 8 99 Q3 88 -10 92 Q-23 95 -33 108Z" fill="${HG}" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
-<path d="M-4 74 Q2 60 18 68 Q8 68 3 78Z M6 73 Q16 62 26 72 Q16 70 12 77Z" fill="${HG}" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M-18 82 Q-6 76 6 78" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round" fill="none"/>
-<path d="M-20 103 q6 -4 12 -1 M8 102 q6 -3 12 1" stroke="${HG}" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-${eyes(115,0)}${cheeks(126)}<path d="M-1.2 121.5 q1.2 1 2.4 0" stroke="#a86a50" stroke-width="1.3" stroke-linecap="round" fill="none"/>
-<path d="M-8 125 Q0 137 8 125 Q0 128 -8 125Z" fill="#8f2440" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/><path d="M-4 130.5 Q0 134 4 130.5" fill="#ff8fa3"/></g>
-<g transform="translate(-16 152)"><g class="arm armG"${j?' transform="rotate(40)"':''}>${limb('M0 0 L0 26','#6b1426',8)}<circle cy="30" r="4.4" fill="#e0a682" stroke="${OL}" stroke-width="1.5"/></g></g></g>`;
- window.rmChibi={bride,groom};
+{
  const heart=(x,y,s,c,k)=>`<g transform="translate(${x} ${y}) scale(${s})"><path class="${k}" d="M0 0 c-10 -14 -32 -4 -20 13 l20 18 l20 -18 c12 -17 -10 -27 -20 -13Z" fill="${c}"/></g>`;
  const st=document.getElementById('stage');
- if(st)st.innerHTML=`<ellipse cx="200" cy="230" rx="190" ry="9" fill="#2a0610" opacity=".5"/><path d="M40 229 H360" stroke="url(#goldG)" stroke-opacity=".7"/>
-<g transform="translate(168 0)"><g class="who bride">${bride(0)}</g></g><g transform="translate(232 0)"><g class="who groom">${groom(0)}</g></g>
-<g class="love">${heart(200,40,1,'#e8a5a5','')}${heart(170,58,.3,'#f6d6d3','mini m1')}${heart(232,50,.3,'#d8b26a','mini m2')}${heart(200,16,.25,'#f6d6d3','mini m3')}</g>`;
+ if(st)st.innerHTML=`<defs><clipPath id="stc"><circle cx="200" cy="136" r="104"/></clipPath><radialGradient id="stg" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff3f0"/><stop offset="1" stop-color="#efb9b3"/></radialGradient></defs>
+<g class="medal"><circle cx="200" cy="136" r="122" fill="#f6d6d3" opacity=".12"/><circle cx="200" cy="136" r="114" fill="none" stroke="url(#goldG)" stroke-width="2.5"/><circle cx="200" cy="136" r="109" fill="none" stroke="url(#goldG)" stroke-width=".8" stroke-dasharray="2 3"/>
+<circle cx="200" cy="136" r="104" fill="url(#stg)"/><g clip-path="url(#stc)"><image href="images/couple.webp" x="78" y="26" width="244" height="244"/></g>
+<path class="tw" d="M82 60 l2 -7 l2 7 l7 2 l-7 2 l-2 7 l-2 -7 l-7 -2Z" fill="#f3dfae"/><path class="tw" style="animation-delay:.8s" d="M330 190 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2Z" fill="#f3dfae"/><path class="tw" style="animation-delay:1.5s" d="M70 200 l1.5 -5 l1.5 5 l5 1.5 l-5 1.5 l-1.5 5 l-1.5 -5 l-5 -1.5Z" fill="#fff6dc"/></g>
+<g class="love">${heart(322,46,.9,'#e8a5a5','')}${heart(292,62,.3,'#f6d6d3','mini m1')}${heart(350,74,.3,'#d8b26a','mini m2')}${heart(330,20,.25,'#f6d6d3','mini m3')}${heart(84,100,.45,'#e8a5a5','mini m2')}</g>`;
  const i=document.getElementById('intro'),b=document.getElementById('envBtn'),h=document.documentElement;let seen=false;
  try{seen=sessionStorage.getItem('rm-opened')==='1'}catch(e){}
  if(seen){i.remove()}else{h.style.overflow='hidden';
@@ -484,9 +414,8 @@ ${eyes(115,0)}${cheeks(126)}<path d="M-1.2 121.5 q1.2 1 2.4 0" stroke="#a86a50" 
   const showEnv=()=>{if(i.classList.contains('s-env'))return;timers.forEach(clearTimeout);i.classList.add('s-env');
     document.getElementById('introTitle').textContent="You're invited";document.getElementById('introHint').textContent='Tap the seal to open';setTimeout(()=>b.focus({preventScroll:true}),50)};
   at(300,()=>i.classList.add('s-walk'));
-  at(3300,()=>{i.classList.remove('s-walk');i.classList.add('s-hold')});
-  at(4000,()=>i.classList.add('s-love'));
-  at(5600,showEnv);
+  at(1600,()=>i.classList.add('s-love'));
+  at(4400,showEnv);
   i.addEventListener('click',e=>{if(!i.classList.contains('s-env')){e.preventDefault();showEnv()}});
   i.addEventListener('keydown',e=>{if(!i.classList.contains('s-env')&&(e.key==='Enter'||e.key===' '||e.key==='Escape')){e.preventDefault();showEnv()}});
   i.tabIndex=-1;i.focus({preventScroll:true});
@@ -514,7 +443,6 @@ ${eyes(115,0)}${cheeks(126)}<path d="M-1.2 121.5 q1.2 1 2.4 0" stroke="#a86a50" 
   </div>
   <div class="count" id="count" aria-live="polite"></div>
   <a class="btn" href="#rsvp">Kindly reply by 12 January</a>
-  <div class="sample">Times, parents' names and contact details are sample text, ready to replace with yours.</div>
 </header>
 
 <section class="band scratch" id="date"><div class="wrap">
@@ -527,8 +455,8 @@ ${eyes(115,0)}${cheeks(126)}<path d="M-1.2 121.5 q1.2 1 2.4 0" stroke="#a86a50" 
   <p class="revealmsg" id="revealMsg" aria-live="polite"></p>
   <div class="cal">
     <button class="linkbtn" id="revealAll" type="button">Reveal the date</button>
-    <a class="linkbtn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Rachelle%20%26%20Mitch%27s%20wedding&dates=20270212T150000/20270212T220000&location=Quezon%20City%20Hall%2C%20Elliptical%20Road%2C%20Diliman%2C%20Quezon%20City&details=Ceremony%203%3A00%20pm%20at%20Quezon%20City%20Hall.%20Reception%205%3A30%20pm%20at%20Pino%20Restaurant%2C%20%2339%20Malingap%20Street%2C%20UP%20Teacher%27s%20Village%2C%20Quezon%20City" target="_blank" rel="noopener">Add to Google Calendar</a>
-    <a class="linkbtn" href="https://outlook.live.com/calendar/0/deeplink/compose?subject=Rachelle%20%26%20Mitch%27s%20wedding&startdt=2027-02-12T15:00:00&enddt=2027-02-12T22:00:00&location=Quezon%20City%20Hall%2C%20Quezon%20City" target="_blank" rel="noopener">Add to Outlook</a>
+    <a class="linkbtn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Rachelle%20%26%20Mitch%27s%20wedding&dates=20270212T133000/20270212T220000&location=Quezon%20City%20Hall%2C%20Elliptical%20Road%2C%20Diliman%2C%20Quezon%20City&details=Ceremony%201%3A30%20pm%20at%20Quezon%20City%20Hall.%20Reception%205%3A30%20pm%20at%20Pino%20Restaurant%2C%20%2339%20Malingap%20Street%2C%20UP%20Teacher%27s%20Village%2C%20Quezon%20City" target="_blank" rel="noopener">Add to Google Calendar</a>
+    <a class="linkbtn" href="https://outlook.live.com/calendar/0/deeplink/compose?subject=Rachelle%20%26%20Mitch%27s%20wedding&startdt=2027-02-12T13:30:00&enddt=2027-02-12T22:00:00&location=Quezon%20City%20Hall%2C%20Quezon%20City" target="_blank" rel="noopener">Add to Outlook</a>
   </div>
 </div></section>
 
@@ -594,7 +522,7 @@ ${eyes(115,0)}${cheeks(126)}<path d="M-1.2 121.5 q1.2 1 2.4 0" stroke="#a86a50" 
   <div class="cards">
     <article class="card">
       <svg class="scene" id="cityhall" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-      <div class="body"><div class="k">The ceremony</div><div class="t">3:00 pm</div>
+      <div class="body"><div class="k">The ceremony</div><div class="t">1:30 pm</div>
       <h3>Quezon City Hall</h3><p>Elliptical Road, Diliman, Quezon City</p>
       <p class="k">Please arrive by 2:40 pm. The civil ceremony lasts about 30 minutes.</p>
       <p><a href="https://www.google.com/maps/search/?api=1&query=Quezon+City+Hall" target="_blank" rel="noopener">Get directions →</a></p></div>
@@ -675,7 +603,7 @@ ${eyes(115,0)}${cheeks(126)}<path d="M-1.2 121.5 q1.2 1 2.4 0" stroke="#a86a50" 
       <div class="route"><div><small>From</small><b>ANY</b>Wherever you are</div><svg viewBox="0 0 120 30" aria-hidden="true"><path d="M4 22 Q60 -6 116 22" fill="none" stroke="currentColor" stroke-dasharray="4 4"/><g transform="translate(60 8) rotate(8)"><use href="#i-heart" width="16" height="16" x="-8" y="-8" fill="currentColor"/></g></svg><div><small>To</small><b>QC</b>Quezon City</div></div>
       <div class="pfields"><div><small>Passengers</small>Rachelle &amp; Mitch</div><div><small>Date</small>12 Feb 2027</div><div><small>Boarding</small>2:40 pm</div><div><small>Gate</small>QC Hall</div><div><small>Seat</small>Any, with love</div></div>
     </div>
-    <div class="pstub"><small>Class</small><b>First</b><div class="bars" id="bars"></div><small>Ceremony at 3:00 pm sharp</small></div>
+    <div class="pstub"><small>Class</small><b>First</b><div class="bars" id="bars"></div><small>Ceremony at 1:30 pm sharp</small></div>
   </div>
   <div class="know">
     <div class="tiles">
@@ -777,17 +705,15 @@ cvs.forEach(c=>{let down=false;const x=()=>c.getContext('2d');
 $('#revealAll').onclick=()=>cvs.forEach(finish);
 
 /* portrait */
-const ch=window.rmChibi;
 $('#portrait').innerHTML=`<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe4e1"/><stop offset="1" stop-color="#eeb3ae"/></linearGradient><clipPath id="pc"><circle cx="200" cy="200" r="176"/></clipPath></defs>
 <circle cx="200" cy="200" r="192" fill="none" stroke="url(#goldG)" stroke-width="2"/><circle cx="200" cy="200" r="176" fill="url(#pg)"/>
 <g clip-path="url(#pc)"><circle cx="200" cy="150" r="90" fill="#fff6f3" opacity=".7"/>
 <path d="M0 318 Q100 290 200 308 T400 298 V400 H0Z" fill="#e8a5a5" opacity=".55"/>
-<g filter="url(#soft)">${leaf(40,330,30,-30)}${leaf(70,345,26,20)}${rose(48,336,18,'#9e2a44')}${rose(82,352,13,'#f6d6d3')}${leaf(350,320,30,200)}${leaf(320,345,26,150)}${rose(346,328,18,'#e8a5a5')}${rose(312,350,13,'#fff1ee')}</g>
-${ch?`<g transform="translate(-120 -38) scale(1.6)"><g transform="translate(168 0)"><g class="bride">${ch.bride(1)}</g></g><g transform="translate(232 0)"><g class="groom">${ch.groom(1)}</g></g></g>`:''}</g>
-<path d="M200 50 c-9 -12 -28 -4 -18 11 l18 16 l18 -16 c10 -15 -9 -23 -18 -11Z" fill="url(#goldG)"/>`;
+<image href="images/couple.webp" x="14" y="26" width="374" height="374"/></g>
+`;
 
 /* countdown */
-const day=new Date(2027,1,12,15,0);
+const day=new Date(2027,1,12,13,30);
 const tick=()=>{let d=Math.max(0,day-new Date());const u=[['days',864e5],['hours',36e5],['minutes',6e4]];
   $('#count').innerHTML=u.map(([n,ms])=>{const v=Math.floor(d/ms);d-=v*ms;return`<div><b>${v}</b><small>${n}</small></div>`}).join('')};
 tick();setInterval(tick,30000);
@@ -840,7 +766,7 @@ $('#cityhall').innerHTML=sky('cs')+`<circle cx="330" cy="46" r="22" fill="#fff1e
  const e=$('#edeco');if(e)e.innerHTML=ed}
 
 /* schedule */
-$('#sched').innerHTML=[['3:00 pm','Ceremony','ring'],['4:00 pm','Photos & cocktails','cam'],['5:30 pm','Buffet dinner','plate'],['7:00 pm','Toasts & first dance','glass'],['7:30 pm','Games & dancing','music'],['9:30 pm','Send-off','spark']]
+$('#sched').innerHTML=[['1:30 pm','Ceremony','ring'],['4:00 pm','Photos & cocktails','cam'],['5:30 pm','Buffet dinner','plate'],['7:00 pm','Toasts & first dance','glass'],['7:30 pm','Games & dancing','music'],['9:30 pm','Send-off','spark']]
  .map(([t,n,i])=>`<li><div class="ic"><svg><use href="#i-${i}"/></svg></div><b>${t}</b>${n}</li>`).join('');
 
 $('#bars').innerHTML=Array.from({length:26},(_,j)=>`<i style="width:${[1,2,3,1,2][j*7%5]}px"></i>`).join('');
