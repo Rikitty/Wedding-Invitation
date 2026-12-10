@@ -989,7 +989,7 @@ $('#cmsgbody').addEventListener('click',async e=>{const b=e.target.closest('.mde
   if(!confirm(`Delete the message from ${b.dataset.name}?\n\nThis cannot be undone.`))return;
   b.disabled=true;b.textContent='Deleting…';mcst.className='status';
   try{await rpc('couple_delete_message',{p_passcode:cPass,p_id:+b.dataset.id});cMsgRows=cMsgRows.filter(m=>String(m.id)!==b.dataset.id);renderCoupleMessages();mcst.className='status ok';mcst.textContent=`Deleted the message from ${b.dataset.name}.`}
-  catch(err){b.disabled=false;b.textContent='Delete';mcst.textContent=/BAD_PASSCODE/.test(err.message)?'Your passcode is no longer valid. Please sign in again.':/NOT_FOUND/.test(err.message)?'That message was already deleted.':'Could not delete that message. Please try again.';if(/NOT_FOUND/.test(err.message))loadCoupleMessages().catch(()=>{})}});
+  catch(err){b.disabled=false;b.textContent='Delete';mcst.textContent=/BAD_PASSCODE/.test(err.message)?'Your passcode is no longer valid. Please sign in again.':/NOT_FOUND/.test(err.message)?'That message was already deleted.':messageSetupError(err)?'Message management is not enabled yet. Run supabase/004_couple_messages.sql in the Supabase SQL Editor.':'Could not delete that message. Please try again.';if(/NOT_FOUND/.test(err.message))loadCoupleMessages().catch(()=>{})}});
 $('#mcsv').onclick=()=>{mcst.className='status';if(!cMsgRows.length){mcst.textContent='There are no messages to download yet.';return}
   const rows=[['Name','Message','Received'],...cMsgRows.map(m=>[m.name,m.body,fmtD(Date.parse(m.created_at))])];
   const csv='﻿'+rows.map(row=>row.map(v=>{v=cell(v);return/[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
@@ -1010,10 +1010,14 @@ $('#gcopy').onclick=async()=>{const rows=gFiltered();if(!rows.length){gst.textCo
 const loadMsgs=()=>rpc('list_messages').then(rows=>renderMsgs({docs:(rows||[]).map(r=>({data:()=>({name:r.name,text:r.body,at:Date.parse(r.created_at)})}))}))
   .catch(()=>{clearTimeout(msgTimer);$('#msgs').innerHTML='<p class="empty">Messages could not be loaded right now.</p>'});
 const loadCoupleMessages=async()=>{cMsgRows=await rpc('couple_messages',{p_passcode:cPass});renderCoupleMessages()};
+const messageSetupError=err=>/PGRST202|couple_messages|couple_delete_message|schema cache|Could not find the function/i.test(err.message);
+const showCoupleMessageError=err=>{cMsgRows=[];renderCoupleMessages();mcst.className='status';
+  mcst.textContent=messageSetupError(err)?'Message management is not enabled yet. Run supabase/004_couple_messages.sql in the Supabase SQL Editor.':'Could not load messages. Please try again.'};
 let cPass='';
 const loadCouple=async()=>{const rows=await rpc('couple_rsvps',{p_passcode:cPass});
   renderHost({docs:(rows||[]).map(r=>({data:()=>({id:r.id,name:r.name,attending:r.attending,guests:r.guests,companions:r.companions||[],diet:r.diet,phone:r.phone||'',at:Date.parse(r.updated_at)})}))});
-  await loadCoupleMessages();$('#cLogin').hidden=true;$('#gContent').hidden=false;$('#gRefresh').hidden=false};
+  $('#cLogin').hidden=true;$('#gContent').hidden=false;$('#gRefresh').hidden=false;
+  try{await loadCoupleMessages();mcst.textContent=''}catch(err){showCoupleMessageError(err)}};
 const initSB=async()=>{loadMsgs();setInterval(loadMsgs,60000);loadSeats();setInterval(loadSeats,60000);
   $('#coupleBtn').hidden=false;
   $('#gContent').hidden=!gRows.length;$('#cLogin').hidden=!!gRows.length;
