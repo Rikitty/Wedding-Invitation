@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wedding invitation</title>
-<meta name="claude:search" content="A wedding invitation website for Rachelle and Mitch, with a civil ceremony at Quezon City Hall and a reception at Pino Restaurant, that opens from a sealed envelope, with a scratch-to-reveal save the date, add-to-calendar links, their story with a cute chibi couple, a polaroid gallery, illustrated ceremony and reception cards with the day's schedule, an entourage and sponsors list, a boarding-pass travel ticket, a cash gift card, travel and FAQ, an RSVP reply card and a guestbook of messages to the couple. Burgundy and blush pink with gold line art, roses and a floral arch, like a letterpress wedding suite.">
+<meta name="claude:search" content="A wedding invitation website for Rachelle and Mitch, with a civil ceremony at Quezon City Hall and a reception at Pino Restaurant, that opens from a sealed envelope, with a scratch-to-reveal save the date, add-to-calendar links, their story with a cute chibi couple, a polaroid gallery, illustrated ceremony and reception cards with the day's schedule, an entourage and sponsors list, a boarding-pass travel ticket, a cash gift card, travel and FAQ, an RSVP reply card, a couple-only guest list with CSV export, and a guestbook of messages to the couple. Burgundy and blush pink with gold line art, roses and a floral arch, like a letterpress wedding suite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -82,6 +82,7 @@ nav .links a:hover{color:#fff}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,28px)}
 .card{background:var(--paper);border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
 .card svg.scene{display:block;width:100%;aspect-ratio:2/1}
+.card img.scene{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 45%}
 .card .body{padding:clamp(20px,3vw,30px);flex:1}
 .card .k{color:var(--soft);font-size:14px}
 .card .t{font-family:"Cormorant Garamond",serif;font-size:clamp(40px,6vw,54px);font-weight:600;color:var(--gold);line-height:1;white-space:nowrap;margin:4px 0 8px}
@@ -273,6 +274,25 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 .tw{animation:tw 2.4s ease-in-out infinite;opacity:0}
 @keyframes tw{0%,100%{opacity:0}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.tw{animation:none;opacity:.8}}
+.guests{background-color:var(--paper)}
+.gstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;max-width:900px;margin:0 auto}
+.gstats div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center;font-size:14px;color:var(--soft)}
+.gstats b{display:block;font-family:"Cormorant Garamond",serif;font-size:42px;font-weight:600;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.gmeals{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:16px 0 0}
+.gmeals span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;background:var(--bg)}
+.gmeals .lbl{border:0;background:none;color:var(--soft);padding-inline:4px}
+.gtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0 4px}
+.gtools input{flex:1 1 240px;width:auto}
+.gtools select{width:auto;flex:0 0 auto}
+.gt{width:100%;border-collapse:collapse;font-size:15px;background:var(--bg);border-radius:10px;overflow:hidden}
+.gt th{text-align:left;font-weight:500;font-size:14px;color:var(--soft);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.gt td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.gt td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gt td.nw{white-space:nowrap}
+.gt .empty{text-align:center;padding:24px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
+.pill.y{background:#6b1426;color:#fff1ee}.pill.n{background:var(--line);color:var(--ink)}
+@media(max-width:600px){.gt thead{display:none}.gt tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.gt td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 12px;text-align:right}.gt td::before{content:attr(data-l);color:var(--soft);text-align:left;flex:none}.gt td:empty{display:none}.gt .empty{display:block;text-align:center}.gt .empty::before{content:none}.gstats{grid-template-columns:repeat(2,minmax(0,1fr))}.gt td[data-l="#"]{display:none}}
 </style>
 </head>
 <body>
@@ -371,7 +391,7 @@ ${eyes(118,0)}${cheeks(128)}<path d="M-5 127 Q0 134.5 5 127Z" fill="#7a2a3e"/></
 
 <nav><div class="wrap">
   <a class="mono" href="#top">R &amp; M</a>
-  <div class="links"><a href="#story">Our story</a><a href="#gallery">Gallery</a><a href="#details">Ceremony &amp; reception</a><a href="#entourage">Entourage</a><a href="#rsvp">RSVP</a><a href="#know">Travel &amp; FAQ</a><a href="#messages">Messages</a></div>
+  <div class="links"><a href="#story">Our story</a><a href="#gallery">Gallery</a><a href="#details">Ceremony &amp; reception</a><a href="#entourage">Entourage</a><a href="#rsvp">RSVP</a><a href="#guests" id="navGuests" hidden>Guest list</a><a href="#know">Travel &amp; FAQ</a><a href="#messages">Messages</a></div>
 </div></nav>
 
 <header class="hero" id="top">
@@ -437,7 +457,7 @@ ${eyes(118,0)}${cheeks(128)}<path d="M-5 127 Q0 134.5 5 127Z" fill="#7a2a3e"/></
       <p><a href="https://www.google.com/maps/search/?api=1&query=Quezon+City+Hall" target="_blank" rel="noopener">Get directions →</a></p></div>
     </article>
     <article class="card">
-      <svg class="scene" id="pino" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+      <img class="scene" src="images/pino.jpg" alt="Pino Restaurant's storefront on Malingap Street" loading="lazy" width="1024" height="712">
       <div class="body"><div class="k">The reception</div><div class="t">5:30 pm</div>
       <h3>Pino Restaurant</h3><p>#39 Malingap Street, UP Teacher's Village, Quezon City</p>
       <p class="k">Dinner, toasts and dancing until 10 pm.</p>
@@ -485,14 +505,22 @@ ${eyes(118,0)}${cheeks(128)}<path d="M-5 127 Q0 134.5 5 127Z" fill="#7a2a3e"/></
       <div class="note"><h3>Questions?</h3>
         <p>Children are warmly welcome. A kids' table with activities will be set up at the reception.</p>
         <p style="margin:0">Call or text Rachelle at 555-0142.</p></div>
-      <div class="note" id="hostView" style="margin-top:16px" hidden>
-        <h3>Replies so far</h3>
-        <p style="font-size:14px;color:#f1c6c3;margin:0">Only you, as the page's owner or editor, can see this.</p>
-        <div class="tally"><div><b id="tYes">0</b>attending</div><div><b id="tNo">0</b>declined</div><div><b id="tHead">0</b>guests</div></div>
-        <div class="glist" id="glist"></div>
-      </div>
     </aside>
   </div>
+</div></section>
+
+<section class="band guests" id="guests" hidden><div class="wrap">
+  <div class="head"><svg><use href="#sprig"/></svg><h2>Guest list</h2><p class="lede">Only you, as the page's owner and editors, can see this section. Guests never see it.</p></div>
+  <div class="gstats" id="gstats"></div>
+  <div class="gmeals" id="gmeals"></div>
+  <div class="gtools">
+    <input id="gq" type="search" placeholder="Search names, dietary needs, songs" aria-label="Search the guest list">
+    <select id="gf" aria-label="Filter replies"><option value="all">All replies</option><option value="yes">Attending</option><option value="no">Declined</option></select>
+    <button class="btn dark" id="gcsv" type="button">Download CSV</button>
+    <button class="linkbtn" id="gcopy" type="button">Copy for Excel / Sheets</button>
+  </div>
+  <p class="status" id="gstatus" role="status"></p>
+  <div class="scroll"><table class="gt"><thead><tr><th>#</th><th>Name</th><th>Reply</th><th>Guests</th><th>Dinner</th><th>Dietary needs</th><th>Song request</th><th>Replied</th></tr></thead><tbody id="gbody"></tbody></table></div>
 </div></section>
 
 <section class="band" id="know"><div class="wrap">
@@ -649,20 +677,6 @@ $('#cityhall').innerHTML=sky('cs')+`<circle cx="330" cy="46" r="22" fill="#fff1e
 <path d="M0 160 Q200 150 400 160 V200 H0Z" fill="#c9d1b6"/><rect x="158" y="157" width="88" height="5" fill="#eadbd5"/>
 <path d="M120 160 V44" stroke="#9a8f8c" stroke-width="2"/><rect x="121" y="45" width="30" height="8" fill="#0038a8"/><rect x="121" y="53" width="30" height="8" fill="#ce1126"/><path d="M121 45 L135 53 L121 61Z" fill="#fff"/><circle cx="126" cy="53" r="2" fill="#fcd116"/>`+tree(36,1.1)+tree(372,1.2)+
 `<g filter="url(#soft)">${leaf(150,166,20,200)}${leaf(254,166,20,-20)}${rose(150,168,8,'#e8a5a5')}${rose(162,172,6,'#fff1ee')}${rose(254,168,8,'#9e2a44')}${rose(242,172,6,'#f6d6d3')}</g>`;
-let bulbs='';const cat=(x1,y1,x2,y2,sag,n)=>{let s=`<path d="M${x1} ${y1} Q${(x1+x2)/2} ${(y1+y2)/2+sag*2} ${x2} ${y2}" stroke="#2a0810" fill="none" stroke-width=".8"/>`;for(let i=1;i<n;i++){const t=i/n,x=(1-t)**2*x1+2*(1-t)*t*(x1+x2)/2+t*t*x2,y=(1-t)**2*y1+2*(1-t)*t*((y1+y2)/2+sag*2)+t*t*y2;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="#ffd98a" opacity=".25"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="#ffe7b0"/>`}return s};
-bulbs=cat(46,70,122,82,10,7)+cat(288,82,356,66,10,7);
-$('#pino').innerHTML=`<defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d0a15"/><stop offset="1" stop-color="#9e4660"/></linearGradient></defs><rect width="400" height="200" fill="url(#gs)"/>`+
-Array.from({length:18},(_,j)=>`<circle cx="${(j*97)%400}" cy="${(j*53)%50+6}" r="1.3" fill="#fff1ee"/>`).join('')+`<circle cx="340" cy="30" r="14" fill="#f6d6d3"/>`+
-`<path d="M0 160 Q200 150 400 160 V200 H0Z" fill="#3f4c34"/>`+tree(46,1.35)+tree(358,1.25)+
-`<rect x="118" y="74" width="172" height="86" fill="#fbeee9"/><rect x="280" y="74" width="10" height="86" fill="#ecd3cd"/><path d="M106 78 L204 34 L302 78Z" fill="#6b1426"/><path d="M204 34 L302 78 L288 78Z" fill="#4a0d1a"/>
-<rect x="132" y="86" width="26" height="20" fill="#ffd98a"/><rect x="250" y="86" width="26" height="20" fill="#ffd98a"/><path d="M145 86 v20 M132 96 h26 M263 86 v20 M250 96 h26" stroke="#6b1426" stroke-width="1.5"/>
-<rect x="176" y="82" width="56" height="18" rx="2" fill="#4a0d1a"/><text x="204" y="96" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="15" fill="url(#goldG)">Pino</text>
-<path d="M124 112 h160 v6 ${'q-5 6 -10 0 '.repeat(16)}Z" fill="#9e2a44"/>
-<rect x="130" y="122" width="44" height="34" fill="#ffd98a"/><rect x="234" y="122" width="44" height="34" fill="#ffd98a"/><path d="M152 122 v34 M130 139 h44 M256 122 v34 M234 139 h44" stroke="#6b1426" stroke-width="1.5"/>
-<g fill="#6b1426" opacity=".55"><circle cx="142" cy="146" r="4"/><circle cx="162" cy="144" r="4"/><circle cx="246" cy="145" r="4"/><circle cx="266" cy="146" r="4"/></g>
-<rect x="190" y="122" width="28" height="38" fill="#4a0d1a"/><circle cx="212" cy="142" r="1.5" fill="#d8b26a"/>
-<path d="M180 160 h-8 l2 -10 h4Z M228 160 h8 l-2 -10 h-4Z" fill="#7a2a3e"/>${leaf(176,150,12,-100)}${leaf(232,150,12,-80)}${bulbs}`;
-
 /* envelope decoration */
 {let ed=`<rect x="7" y="7" width="286" height="186" rx="4" fill="none" stroke="url(#goldG)" stroke-width="1.4"/><rect x="12" y="12" width="276" height="176" rx="3" fill="none" stroke="url(#goldG)" stroke-width=".6" stroke-dasharray="2 3"/><path d="M3 3 L150 121 L297 3" fill="none" stroke="url(#goldG)" stroke-width="1.6"/>`;
  for(let t=.07;t<.95;t+=.05)ed+=`<circle cx="${(3+t*147).toFixed(1)}" cy="${(9+t*118).toFixed(1)}" r="1.3" fill="#fffaf2"/><circle cx="${(297-t*147).toFixed(1)}" cy="${(9+t*118).toFixed(1)}" r="1.3" fill="#fffaf2"/>`;
@@ -723,12 +737,36 @@ const renderMsgs=snap=>{clearTimeout(msgTimer);
   const list=snap.docs.map(d=>d.data()).filter(m=>m&&m.text);
   $('#msgs').innerHTML=list.length?list.map((m,i)=>`<div class="msg" style="--r:${[-1,1,-.5,.8][i%4]}deg"><p>${esc(m.text)}</p><small>${esc(m.name)} · ${esc(new Date(+m.at||0).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}))}</small></div>`).join(''):'<p class="empty">No messages yet. Be the first to write one.</p>'};
 
-const renderHost=snap=>{const rows=snap.docs.map(d=>d.data()).filter(Boolean).sort((a,b)=>(b.at||0)-(a.at||0));
-  $('#hostView').hidden=false;
-  $('#tYes').textContent=rows.filter(r=>r.attending).length;
-  $('#tNo').textContent=rows.filter(r=>!r.attending).length;
-  $('#tHead').textContent=rows.reduce((s,r)=>s+(r.attending?(+r.guests||0):0),0);
-  $('#glist').innerHTML=rows.length?rows.map(r=>`<div><span>${esc(r.name)}${r.diet?' · '+esc(r.diet):''}</span><span style="white-space:nowrap">${r.attending?esc(r.guests)+' · '+esc(r.meal):'Declined'}</span></div>`).join(''):'<p style="margin:0">No replies yet.</p>'};
+let gRows=[];
+const fmtD=t=>t?new Date(+t).toLocaleString(undefined,{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):'';
+const gFiltered=()=>{const q=$('#gq').value.trim().toLowerCase(),f=$('#gf').value;
+  return gRows.filter(r=>(f==='all'||(f==='yes')===!!r.attending)&&(!q||[r.name,r.diet,r.song,r.meal].join(' ').toLowerCase().includes(q)))};
+const renderGuests=()=>{const rows=gFiltered();
+  $('#gbody').innerHTML=rows.length?rows.map((r,i)=>`<tr><td class="n" data-l="#">${i+1}</td><td data-l="Name"><b>${esc(r.name)}</b></td><td data-l="Reply"><span class="pill ${r.attending?'y':'n'}">${r.attending?'Attending':'Declined'}</span></td><td class="n" data-l="Guests">${r.attending?esc(r.guests):'0'}</td><td data-l="Dinner">${esc(r.meal)}</td><td data-l="Dietary needs">${esc(r.diet)}</td><td data-l="Song request">${esc(r.song)}</td><td data-l="Replied" class="nw">${esc(fmtD(r.at))}</td></tr>`).join('')
+   :`<tr><td colspan="8" class="empty">${gRows.length?'No replies match your search.':'No replies yet. They will appear here as guests respond.'}</td></tr>`};
+const renderHost=snap=>{gRows=snap.docs.map(d=>d.data()).filter(Boolean).sort((a,b)=>(b.at||0)-(a.at||0));
+  $('#guests').hidden=false;$('#navGuests').hidden=false;
+  const yes=gRows.filter(r=>r.attending),heads=yes.reduce((s,r)=>s+(+r.guests||0),0);
+  $('#gstats').innerHTML=[[gRows.length,gRows.length===1?'reply':'replies'],[yes.length,'attending'],[gRows.length-yes.length,'declined'],[heads,'total guests coming']].map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('');
+  const meals={};yes.forEach(r=>{if(r.meal)meals[r.meal]=(meals[r.meal]||0)+1});
+  const me=Object.entries(meals);$('#gmeals').innerHTML=me.length?'<span class="lbl">Dinner choices, by reply:</span>'+me.map(([m,n])=>`<span>${esc(m)} <b>${n}</b></span>`).join(''):'';
+  renderGuests()};
+$('#gq').addEventListener('input',renderGuests);$('#gf').addEventListener('change',renderGuests);
+const cols=[['Name',r=>r.name],['Reply',r=>r.attending?'Attending':'Declined'],['Guests',r=>r.attending?(r.guests??''):0],['Dinner',r=>r.meal],['Dietary needs',r=>r.diet],['Song request',r=>r.song],['Replied',r=>fmtD(r.at)]];
+const cell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return v};
+const toCSV=rows=>[cols.map(c=>c[0]),...rows.map(r=>cols.map(c=>cell(c[1](r))))].map(a=>a.map(v=>/[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v).join(',')).join('\r\n');
+const toTSV=rows=>[cols.map(c=>c[0]),...rows.map(r=>cols.map(c=>cell(c[1](r)).replace(/[\t\r\n]+/g,' ')))].map(a=>a.join('\t')).join('\n');
+const gst=$('#gstatus');
+$('#gcsv').onclick=async()=>{const rows=gFiltered();if(!rows.length){gst.textContent='There are no replies to download yet.';return}
+  const name='rachelle-mitch-rsvp-list.csv',csv='﻿'+toCSV(rows);gst.className='status';
+  let d=null;try{d=window.claude?.use?await claude.use('downloads'):null}catch(e){}
+  if(d){try{await d.save({filename:name,data:csv});gst.className='status ok';gst.textContent=`Saved ${name} (${rows.length} ${rows.length===1?'reply':'replies'}).`}
+    catch(err){gst.textContent=err?.code==='declined'?'Download cancelled.':'The download could not be saved here. Use "Copy for Excel / Sheets" instead.'}return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name;document.body.append(a);a.click();a.remove();gst.className='status ok';gst.textContent='Downloading '+name+'.'}
+  catch(e){gst.textContent='Downloads are not available here. Use "Copy for Excel / Sheets" instead.'}};
+$('#gcopy').onclick=async()=>{const rows=gFiltered();if(!rows.length){gst.textContent='There are no replies to copy yet.';return}
+  try{await navigator.clipboard.writeText(toTSV(rows));gst.className='status ok';gst.textContent=`Copied ${rows.length} ${rows.length===1?'reply':'replies'}. Paste into Excel or Google Sheets.`}
+  catch(e){gst.className='status';gst.textContent='Copying was blocked here. Use Download CSV instead.'}};
 
 (async()=>{try{
   if(!window.claude?.use){offline();return}
