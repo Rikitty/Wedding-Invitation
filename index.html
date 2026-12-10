@@ -743,7 +743,11 @@ const offline=()=>{rs.textContent='Online replies are not available on this copy
 
 /* Supabase backend (used outside Claude, e.g. on GitHub Pages). The key below is the public anon/publishable key, safe to publish. */
 const SB_URL='https://wmpjdnsmnkqjritwhzzw.supabase.co',SB_KEY='sb_publishable_Z5wZEOH5EwriyhNl2ga1Cg_z77glBLK';
-const useSB=!window.claude?.use&&!!SB_KEY;
+const onPublicHost=/github\.io$/.test(location.hostname)||location.protocol==='file:';
+const useSB=!!SB_KEY&&(onPublicHost||!window.claude?.use);
+let markReady;const readyP=new Promise(r=>markReady=r);
+const waitReady=()=>Promise.race([readyP,new Promise(r=>setTimeout(r,12000))]);
+const why=err=>err?.code||err?.message||'unknown error';
 const rpc=async(fn,args)=>{const hd={'Content-Type':'application/json',apikey:SB_KEY};if(SB_KEY.startsWith('eyJ'))hd.Authorization='Bearer '+SB_KEY;
   const r=await fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:hd,body:JSON.stringify(args||{})});
   const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
@@ -754,21 +758,22 @@ const seatsMsg=m=>{const n=+m[1];return n?`Sorry, only ${n} ${n===1?'seat is':'s
 
 rf.addEventListener('submit',async e=>{e.preventDefault();rs.className='status';
   const name=$('#rName').value.trim();if(!name){rs.textContent='Please add your name.';$('#rName').focus();return}
-  if(!db&&!useSB){offline();return}
+  const btn=rf.querySelector('button[type=submit]');
+  if(!db&&!useSB){rs.textContent='Connecting…';await waitReady();if(!db){offline();return}}
   const yes=att()==='yes',comps=yes?[...$('#companions').querySelectorAll('input')]:[];
   const miss=comps.find(el=>!el.value.trim());if(miss){rs.textContent='Please add the full name of every guest in your party.';miss.focus();return}
   const rec={name,attending:yes,guests:yes?+$('#rGuests').value:0,companions:comps.map(el=>el.value.trim()),diet:$('#rDiet').value.trim(),at:Date.now()};
-  rs.textContent='Sending…';
+  rs.textContent='Sending…';btn.disabled=true;setTimeout(()=>btn.disabled=false,4000);
   const okMsg=yes?'Thank you! We can\'t wait to celebrate with you.':'Thank you for letting us know. You\'ll be missed.';
   if(useSB){try{await rpc('submit_rsvp',{p_token:tok,p_name:rec.name,p_attending:rec.attending,p_guests:rec.guests,p_companions:rec.companions,p_diet:rec.diet});rs.className='status ok';rs.textContent=okMsg}
-    catch(err){const m=/SEATS_FULL:(\d+)/.exec(err.message);rs.textContent=m?seatsMsg(m):(/^Please|too long/.test(err.message)?err.message:'Your reply could not be saved. Please try again, or text 555-0142.')}return}
-  try{await db.doc('rsvps/'+uid).set(rec);rs.className='status ok';rs.textContent=yes?'Thank you! We can\'t wait to celebrate with you.':'Thank you for letting us know. You\'ll be missed.'}
-  catch(err){rs.textContent='Your reply could not be saved. Please try again, or text 555-0142.'}});
+    catch(err){const m=/SEATS_FULL:(\d+)/.exec(err.message);rs.textContent=m?seatsMsg(m):(/^Please|too long/.test(err.message)?err.message:`Your reply could not be saved (${why(err)}). Please try again, or text 555-0142.`)}finally{btn.disabled=false}return}
+  try{await db.doc('rsvps/'+uid).set(rec);rs.className='status ok';rs.textContent=okMsg}
+  catch(err){rs.textContent=`Your reply could not be saved (${why(err)}). Please try again, or text 555-0142.`}finally{btn.disabled=false}});
 
 mf.addEventListener('submit',async e=>{e.preventDefault();ms.className='status';
   const name=$('#mName').value.trim(),text=$('#mText').value.trim();
   if(!name||!text){ms.textContent='Please add your name and a message.';return}
-  if(!db&&!useSB){offline();ms.textContent='Messages cannot be posted on this copy of the page.';return}
+  if(!db&&!useSB){ms.textContent='Connecting…';await waitReady();if(!db){offline();ms.textContent='Messages cannot be posted on this copy of the page.';return}}
   if(useSB){ms.textContent='Posting…';try{await rpc('post_message',{p_token:tok,p_name:name,p_body:text});ms.className='status ok';ms.textContent='Posted. You can edit it by posting again.';loadMsgs()}
     catch(err){ms.textContent='Your message could not be posted. Please try again.'}return}
   ms.textContent='Posting…';
@@ -844,7 +849,7 @@ const initSB=async()=>{loadMsgs();setInterval(loadMsgs,60000);
     rs.className='status ok';rs.textContent='We have your reply. Change anything and send again.'}
   const mm=await db.doc('messages/'+uid).get();
   if(mm.exists){const m=mm.data();$('#mName').value=m.name||'';$('#mText').value=m.text||''}
-}catch(err){offline()}})();
+}catch(err){offline()}finally{markReady()}})();
 }
 </script>
 </body>
