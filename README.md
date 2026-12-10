@@ -27,3 +27,11 @@ On GitHub Pages the RSVP form and guestbook save to Supabase (project `wmpjdnsmn
 - The couple sees the full guest list via "For the couple" in the footer, using a passcode stored only as a bcrypt hash.
 - `index.html` needs the project's public anon/publishable key in `SB_KEY`. Never put the database password or the
   service_role/secret key in this repository.
+
+## Mobile numbers, confirmation texts and the seat counter
+
+1. In Supabase, open **SQL Editor**, paste `supabase/002_phone_sms_seats.sql` and run it. This adds the mobile number to RSVPs, the public seat counter (totals only) and the text-message sender.
+2. Texts are sent through [Semaphore](https://semaphore.co). Create an account, buy credits, copy the API key, and run this one line in the SQL Editor:
+   `select vault.create_secret('YOUR-SEMAPHORE-API-KEY', 'semaphore_api_key');`
+   The key stays in Supabase Vault. Never put it in `index.html` or commit it.
+3. Limits against abuse: one text per number every 10 minutes, 3 per reply per day, 300 per day in total. Every text is logged in the `sms_log` table.

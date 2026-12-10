@@ -299,6 +299,13 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 .seatn{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 1.5px #d8b26a,0 0 0 4px #6b1426,0 0 0 5px #d8b26a;display:grid;place-content:center;text-align:center;font-size:11px;line-height:1}
 .seatn b{font-size:24px;margin:0}
 .attf{display:grid;gap:14px}
+.help{display:block;font-size:13px;color:var(--soft);margin-top:4px}
+.seatlive{margin-top:10px;display:grid;gap:6px}
+.seatlive .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.seats .seatlive b{display:inline;font-size:20px;margin:0}
+.sbar{height:6px;background:rgba(255,255,255,.18);border-radius:3px;overflow:hidden}
+.sbar i{display:block;height:100%;background:linear-gradient(90deg,#d8b26a,#f3dfae);border-radius:3px;transition:width .6s}
+.seatn span{display:block}
 .comps{display:grid;gap:12px;padding:14px;border-left:3px solid #e8a5a5;background:#fdf1ef;border-radius:0 8px 8px 0}
 .comps[hidden]{display:none}
 .meter{max-width:900px;margin:0 auto}
@@ -651,8 +658,9 @@ ${eyes(117,1)}${cheeks(128)}<path d="M-1.2 123 q1.2 1 2.4 0" stroke="${SKD}" str
   <div class="formgrid">
     <form class="reply" id="rsvpForm" novalidate>
       <h3>Kindly reply</h3>
-      <div class="seats"><div class="seatn"><b>50</b>seats</div><div><b>Strictly limited seating</b>Our celebration is small and intimate, with only 50 seats. Please reply only for the people named on your invitation.</div></div>
+      <div class="seats"><div class="seatn"><b id="seatN">50</b><span id="seatL">seats</span></div><div><b>Strictly limited seating</b>Our celebration is small and intimate, with only 50 seats. Please reply only for the people named on your invitation.<div class="seatlive" id="seatLive" hidden></div></div></div>
       <div><label for="rName">Your full name</label><input id="rName" autocomplete="name"></div>
+      <div><label for="rPhone">Mobile number</label><input id="rPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0917 123 4567" maxlength="20" aria-describedby="rPhoneHelp"><small class="help" id="rPhoneHelp">We'll text your confirmation to this number.</small></div>
       <div><label>Will you attend?</label>
         <div class="choice"><label><input type="radio" name="att" value="yes" checked> Joyfully accepts</label><label><input type="radio" name="att" value="no"> Regretfully declines</label></div></div>
       <div id="attFields" class="attf">
@@ -685,7 +693,7 @@ ${eyes(117,1)}${cheeks(128)}<path d="M-1.2 123 q1.2 1 2.4 0" stroke="${SKD}" str
     <button class="linkbtn" id="gRefresh" type="button" hidden>Refresh</button>
   </div>
   <p class="status" id="gstatus" role="status"></p>
-  <div class="scroll"><table class="gt"><thead><tr><th>#</th><th>Name</th><th>Reply</th><th>Guests</th><th>Party members</th><th>Dietary needs</th><th>Replied</th></tr></thead><tbody id="gbody"></tbody></table></div>
+  <div class="scroll"><table class="gt"><thead><tr><th>#</th><th>Name</th><th>Mobile</th><th>Reply</th><th>Guests</th><th>Party members</th><th>Dietary needs</th><th>Replied</th></tr></thead><tbody id="gbody"></tbody></table></div>
   </div>
 </div></section>
 
@@ -897,18 +905,26 @@ const rpc=async(fn,args)=>{const hd={'Content-Type':'application/json',apikey:SB
   if(!r.ok)throw new Error(j?.message||'Request failed');return j};
 let tok=null;try{tok=localStorage.getItem('rm-token')}catch(e){}
 if(!tok){tok=crypto.randomUUID?crypto.randomUUID():([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));try{localStorage.setItem('rm-token',tok)}catch(e){}}
+const normPhone=v=>{let d=String(v||'').replace(/\D/g,'');if(/^09\d{9}$/.test(d))d='63'+d.slice(1);else if(/^9\d{9}$/.test(d))d='63'+d;return /^639\d{9}$/.test(d)?d:null};
+const showPhone=v=>{const d=String(v||'');return /^639\d{9}$/.test(d)?'0'+d.slice(2,5)+' '+d.slice(5,8)+' '+d.slice(8):d};
+const loadSeats=async()=>{try{const x=await rpc('seat_summary');if(!x)return;const g=+x.guests||0,left=Math.max(0,+x.left||0),cap=+x.cap||50;
+  $('#seatN').textContent=left;$('#seatL').textContent=left===1?'seat left':'left';
+  const el=$('#seatLive');el.innerHTML=`<div class="row"><span><b>${g}</b> ${g===1?'guest':'guests'} registered</span><span><b>${left}</b> ${left===1?'seat':'seats'} left</span></div><div class="sbar" role="img" aria-label="${g} of ${cap} seats taken"><i style="width:${Math.min(100,g/cap*100)}%"></i></div>`;el.hidden=false}catch(e){}};
 const seatsMsg=m=>{const n=+m[1];return n?`Sorry, only ${n} ${n===1?'seat is':'seats are'} left. Please reduce your number of guests, or text Rachelle at 555-0142.`:'Sorry, all 50 seats are now taken. Please text Rachelle at 555-0142.'};
 
 rf.addEventListener('submit',async e=>{e.preventDefault();rs.className='status';
   const name=$('#rName').value.trim();if(!name){rs.textContent='Please add your name.';$('#rName').focus();return}
+  const phone=normPhone($('#rPhone').value);if(!phone){rs.textContent='Please add a valid mobile number, like 0917 123 4567.';$('#rPhone').focus();return}
   const btn=rf.querySelector('button[type=submit]');
   if(!db&&!useSB){rs.textContent='Connecting…';await waitReady();if(!db){offline();return}}
   const yes=att()==='yes',comps=yes?[...$('#companions').querySelectorAll('input')]:[];
   const miss=comps.find(el=>!el.value.trim());if(miss){rs.textContent='Please add the full name of every guest in your party.';miss.focus();return}
-  const rec={name,attending:yes,guests:yes?+$('#rGuests').value:0,companions:comps.map(el=>el.value.trim()),diet:$('#rDiet').value.trim(),at:Date.now()};
+  const rec={name,attending:yes,guests:yes?+$('#rGuests').value:0,companions:comps.map(el=>el.value.trim()),diet:$('#rDiet').value.trim(),phone,at:Date.now()};
   rs.textContent='Sending…';btn.disabled=true;setTimeout(()=>btn.disabled=false,4000);
   const okMsg=yes?'Thank you! We can\'t wait to celebrate with you.':'Thank you for letting us know. You\'ll be missed.';
-  if(useSB){try{await rpc('submit_rsvp',{p_token:tok,p_name:rec.name,p_attending:rec.attending,p_guests:rec.guests,p_companions:rec.companions,p_diet:rec.diet});rs.className='status ok';rs.textContent=okMsg}
+  if(useSB){try{const args={p_token:tok,p_name:rec.name,p_attending:rec.attending,p_guests:rec.guests,p_companions:rec.companions,p_diet:rec.diet,p_phone:phone};let res;
+      try{res=await rpc('submit_rsvp',args)}catch(err){if(!/Could not find the function/i.test(err.message))throw err;delete args.p_phone;res=await rpc('submit_rsvp',args)}
+      rs.className='status ok';rs.textContent=okMsg+(res&&res.sms==='sent'?` We've sent a confirmation text to ${showPhone(phone)}.`:'');$('#rPhone').value=showPhone(phone);loadSeats()}
     catch(err){const m=/SEATS_FULL:(\d+)/.exec(err.message);rs.textContent=m?seatsMsg(m):(/^Please|too long/.test(err.message)?err.message:`Your reply could not be saved (${why(err)}). Please try again, or text 555-0142.`)}finally{btn.disabled=false}return}
   try{await db.doc('rsvps/'+uid).set(rec);rs.className='status ok';rs.textContent=okMsg}
   catch(err){rs.textContent=`Your reply could not be saved (${why(err)}). Please try again, or text 555-0142.`}finally{btn.disabled=false}});
@@ -930,10 +946,10 @@ const renderMsgs=snap=>{clearTimeout(msgTimer);
 let gRows=[];
 const fmtD=t=>t?new Date(+t).toLocaleString(undefined,{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):'';
 const gFiltered=()=>{const q=$('#gq').value.trim().toLowerCase(),f=$('#gf').value;
-  return gRows.filter(r=>(f==='all'||(f==='yes')===!!r.attending)&&(!q||[r.name,r.diet,...(r.companions||[])].join(' ').toLowerCase().includes(q)))};
+  return gRows.filter(r=>(f==='all'||(f==='yes')===!!r.attending)&&(!q||[r.name,r.diet,r.phone,showPhone(r.phone),...(r.companions||[])].join(' ').toLowerCase().includes(q)))};
 const renderGuests=()=>{const rows=gFiltered();
-  $('#gbody').innerHTML=rows.length?rows.map((r,i)=>`<tr><td class="n" data-l="#">${i+1}</td><td data-l="Name"><b>${esc(r.name)}</b></td><td data-l="Reply"><span class="pill ${r.attending?'y':'n'}">${r.attending?'Attending':'Declined'}</span></td><td class="n" data-l="Guests">${r.attending?esc(r.guests):'0'}</td><td data-l="Party members">${(r.attending?(r.companions||[]):[]).map(esc).join('<br>')}</td><td data-l="Dietary needs">${esc(r.diet)}</td><td data-l="Replied" class="nw">${esc(fmtD(r.at))}</td></tr>`).join('')
-   :`<tr><td colspan="7" class="empty">${gRows.length?'No replies match your search.':'No replies yet. They will appear here as guests respond.'}</td></tr>`};
+  $('#gbody').innerHTML=rows.length?rows.map((r,i)=>`<tr><td class="n" data-l="#">${i+1}</td><td data-l="Name"><b>${esc(r.name)}</b></td><td data-l="Mobile" class="nw">${r.phone?`<a href="tel:+${esc(r.phone)}">${esc(showPhone(r.phone))}</a>`:''}</td><td data-l="Reply"><span class="pill ${r.attending?'y':'n'}">${r.attending?'Attending':'Declined'}</span></td><td class="n" data-l="Guests">${r.attending?esc(r.guests):'0'}</td><td data-l="Party members">${(r.attending?(r.companions||[]):[]).map(esc).join('<br>')}</td><td data-l="Dietary needs">${esc(r.diet)}</td><td data-l="Replied" class="nw">${esc(fmtD(r.at))}</td></tr>`).join('')
+   :`<tr><td colspan="8" class="empty">${gRows.length?'No replies match your search.':'No replies yet. They will appear here as guests respond.'}</td></tr>`};
 const renderHost=snap=>{gRows=snap.docs.map(d=>d.data()).filter(Boolean).sort((a,b)=>(b.at||0)-(a.at||0));
   $('#guests').hidden=false;$('#navGuests').hidden=false;
   const yes=gRows.filter(r=>r.attending),heads=yes.reduce((s,r)=>s+(+r.guests||0),0);
@@ -942,7 +958,7 @@ const renderHost=snap=>{gRows=snap.docs.map(d=>d.data()).filter(Boolean).sort((a
   $('#gmeals').innerHTML=`<div class="meter${left<0?' over':''}"><div class="mtop"><span><b>${heads}</b> of 50 seats filled</span><span>${left>=0?left+(left===1?' seat':' seats')+' left':Math.abs(left)+' over the limit'}</span></div><div class="bar"><i style="width:${Math.min(100,heads*2)}%"></i></div></div>`;
   renderGuests()};
 $('#gq').addEventListener('input',renderGuests);$('#gf').addEventListener('change',renderGuests);
-const cols=[['Name',r=>r.name],['Reply',r=>r.attending?'Attending':'Declined'],['Guests',r=>r.attending?(r.guests??''):0],['Party members',r=>r.attending?(r.companions||[]).join('; '):''],['Dietary needs',r=>r.diet],['Replied',r=>fmtD(r.at)]];
+const cols=[['Name',r=>r.name],['Mobile',r=>showPhone(r.phone)],['Reply',r=>r.attending?'Attending':'Declined'],['Guests',r=>r.attending?(r.guests??''):0],['Party members',r=>r.attending?(r.companions||[]).join('; '):''],['Dietary needs',r=>r.diet],['Replied',r=>fmtD(r.at)]];
 const cell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return v};
 const toCSV=rows=>[cols.map(c=>c[0]),...rows.map(r=>cols.map(c=>cell(c[1](r))))].map(a=>a.map(v=>/[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v).join(',')).join('\r\n');
 const toTSV=rows=>[cols.map(c=>c[0]),...rows.map(r=>cols.map(c=>cell(c[1](r)).replace(/[\t\r\n]+/g,' ')))].map(a=>a.join('\t')).join('\n');
@@ -962,9 +978,9 @@ const loadMsgs=()=>rpc('list_messages').then(rows=>renderMsgs({docs:(rows||[]).m
   .catch(()=>{clearTimeout(msgTimer);$('#msgs').innerHTML='<p class="empty">Messages could not be loaded right now.</p>'});
 let cPass='';
 const loadCouple=async()=>{const rows=await rpc('couple_rsvps',{p_passcode:cPass});
-  renderHost({docs:(rows||[]).map(r=>({data:()=>({name:r.name,attending:r.attending,guests:r.guests,companions:r.companions||[],diet:r.diet,at:Date.parse(r.updated_at)})}))});
+  renderHost({docs:(rows||[]).map(r=>({data:()=>({name:r.name,attending:r.attending,guests:r.guests,companions:r.companions||[],diet:r.diet,phone:r.phone||'',at:Date.parse(r.updated_at)})}))});
   $('#cLogin').hidden=true;$('#gContent').hidden=false;$('#gRefresh').hidden=false};
-const initSB=async()=>{loadMsgs();setInterval(loadMsgs,60000);
+const initSB=async()=>{loadMsgs();setInterval(loadMsgs,60000);loadSeats();setInterval(loadSeats,60000);
   $('#coupleBtn').hidden=false;
   $('#gContent').hidden=!gRows.length;$('#cLogin').hidden=!!gRows.length;
   $('#coupleBtn').onclick=()=>{$('#guests').hidden=false;$('#guests').scrollIntoView();$('#cPass').focus()};
@@ -974,7 +990,7 @@ const initSB=async()=>{loadMsgs();setInterval(loadMsgs,60000);
   $('#gRefresh').onclick=async()=>{gst.className='status';gst.textContent='Refreshing…';try{await loadCouple();gst.textContent='Up to date.'}catch(e){gst.textContent='Could not refresh. Please try again.'}};
   try{const s=sessionStorage.getItem('rm-couple');if(s){cPass=s;$('#guests').hidden=false;await loadCouple()}}catch(e){}
   try{const r=await rpc('get_my_rsvp',{p_token:tok});if(r){$('#rName').value=r.name||'';rf.querySelector(`input[value=${r.attending?'yes':'no'}]`).checked=true;
-    if(r.guests)$('#rGuests').value=String(r.guests);(r.companions||[]).slice(0,3).forEach((v,i)=>compVals[i]=String(v));$('#companions').innerHTML='';drawComps();$('#rDiet').value=r.diet||'';syncAtt();
+    if(r.guests)$('#rGuests').value=String(r.guests);(r.companions||[]).slice(0,3).forEach((v,i)=>compVals[i]=String(v));$('#companions').innerHTML='';drawComps();$('#rDiet').value=r.diet||'';if(r.phone)$('#rPhone').value=showPhone(r.phone);syncAtt();
     rs.className='status ok';rs.textContent='We have your reply. Change anything and send again.'}}catch(e){}
   try{const m=await rpc('get_my_message',{p_token:tok});if(m){$('#mName').value=m.name||'';$('#mText').value=m.body||''}}catch(e){}};
 
@@ -988,7 +1004,7 @@ const initSB=async()=>{loadMsgs();setInterval(loadMsgs,60000);
   db.collection('rsvps').onSnapshot(renderHost,()=>{});
   const mine=await db.doc('rsvps/'+uid).get();
   if(mine.exists){const r=mine.data();$('#rName').value=r.name||'';rf.querySelector(`input[value=${r.attending?'yes':'no'}]`).checked=true;
-    if(r.guests)$('#rGuests').value=String(r.guests);(r.companions||[]).slice(0,3).forEach((v,i)=>compVals[i]=String(v));$('#companions').innerHTML='';drawComps();$('#rDiet').value=r.diet||'';syncAtt();
+    if(r.guests)$('#rGuests').value=String(r.guests);(r.companions||[]).slice(0,3).forEach((v,i)=>compVals[i]=String(v));$('#companions').innerHTML='';drawComps();$('#rDiet').value=r.diet||'';if(r.phone)$('#rPhone').value=showPhone(r.phone);syncAtt();
     rs.className='status ok';rs.textContent='We have your reply. Change anything and send again.'}
   const mm=await db.doc('messages/'+uid).get();
   if(mm.exists){const m=mm.data();$('#mName').value=m.name||'';$('#mText').value=m.text||''}
