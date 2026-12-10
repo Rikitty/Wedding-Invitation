@@ -742,7 +742,7 @@ let db=null,uid=null,msgTimer=setTimeout(()=>{if($('#msgs .empty'))$('#msgs').in
 const offline=()=>{rs.textContent='Online replies are not available on this copy of the page. Please text Rachelle at 555-0142.';clearTimeout(msgTimer);$('#msgs').innerHTML='<p class="empty">Messages are not available on this copy of the page.</p>'};
 
 /* Supabase backend (used outside Claude, e.g. on GitHub Pages). The key below is the public anon/publishable key, safe to publish. */
-const SB_URL='https://wmpjdnsmnkqjritwhzzw.supabase.co',SB_KEY='';
+const SB_URL='https://wmpjdnsmnkqjritwhzzw.supabase.co',SB_KEY='sb_publishable_Z5wZEOH5EwriyhNl2ga1Cg_z77glBLK';
 const useSB=!window.claude?.use&&!!SB_KEY;
 const rpc=async(fn,args)=>{const hd={'Content-Type':'application/json',apikey:SB_KEY};if(SB_KEY.startsWith('eyJ'))hd.Authorization='Bearer '+SB_KEY;
   const r=await fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:hd,body:JSON.stringify(args||{})});
