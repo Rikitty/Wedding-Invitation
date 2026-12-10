@@ -152,11 +152,30 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 .seal{left:50%;top:62%;translate:-50% -50%;width:clamp(62px,15vw,78px);aspect-ratio:1;border-radius:50%;z-index:4;background:radial-gradient(circle at 35% 30%,#a8304c,#5a1020 60%,#3d0a15);color:#f6d6d3;font:clamp(24px,5vw,30px)/1 "Pinyon Script",cursive;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.4),inset 0 0 0 5px rgba(0,0,0,.12);transition:opacity .3s,transform .3s}
 .env:hover .seal{transform:scale(1.06)}
 .stage{width:min(94vw,560px);aspect-ratio:400/260;display:block}
-.medal{transform-origin:200px 136px;transform:scale(0) rotate(-25deg);opacity:0}
-.s-walk .medal,.s-love .medal{transform:none;opacity:1;transition:transform 1.2s cubic-bezier(.3,1.45,.5,1),opacity .4s}
-.s-love .medal{animation:sway 3s ease-in-out .2s infinite alternate}
-@keyframes sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg) scale(1.02)}}
-.love{opacity:0;transform-origin:322px 56px;transform:scale(.2)}
+.who{transition:transform 3s cubic-bezier(.35,.1,.3,1)}
+.stage .groom{transform:translateX(-260px)}
+.stage .bride{transform:translateX(260px)}
+.s-walk .who,.s-hold .who,.s-love .who{transform:none}
+.s-walk .bob{animation:bob .42s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-4px)}}
+.leg{transform-origin:0 0}
+.s-walk .l1{animation:stride .42s ease-in-out infinite alternate}
+.s-walk .l2{animation:stride .42s ease-in-out infinite alternate-reverse}
+@keyframes stride{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.arm{transform-origin:0 0;transition:transform .7s ease-out}
+.s-hold .armB,.s-love .armB{transform:rotate(40deg)}
+.s-hold .armG,.s-love .armG{transform:rotate(-40deg)}
+.stage .head{transform-box:fill-box;transform-origin:50% 100%;transition:transform .6s}
+.s-love .groom .head{transform:rotate(7deg)}
+.s-love .bride .head{transform:rotate(-7deg)}
+.stage .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+.stage .groom .eyes{animation-delay:1.3s}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.stage .happy{display:none}
+.s-love .stage .happy{display:inline}
+.s-love .stage .eyes{display:none}
+.s-love .stage .eyes.keep{display:inline}
+.love{opacity:0;transform-origin:200px 50px;transform:scale(.2)}
 .s-love .love{opacity:1;transform:scale(1);transition:transform .6s cubic-bezier(.3,1.7,.5,1),opacity .3s}
 .s-love .mini{animation:rise 1.6s ease-out infinite}
 .s-love .m2{animation-delay:.4s}.s-love .m3{animation-delay:.8s}
@@ -230,7 +249,7 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 .gcard p{margin:0;font-size:14px}
 @media(max-width:760px){.know{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.parents{grid-template-columns:minmax(0,1fr)}.rings{margin:0 auto;order:-1}.pass{grid-template-columns:minmax(0,1fr)}.pstub{border-left:0;border-top:2px dashed #e3b2ae;flex-direction:row;flex-wrap:wrap;justify-content:space-between}.pstub>small:last-child{flex-basis:100%}.bars{height:40px}.pairs{grid-template-columns:minmax(0,1fr)}.pairs span:nth-child(n){text-align:center}}
-@media(prefers-reduced-motion:reduce){.eflap,.eletter,.intro,.sc canvas,.medal{transition:none;animation:none}.intro.s-env .env{animation:none}}
+@media(prefers-reduced-motion:reduce){.eflap,.eletter,.intro,.sc canvas,.who,.arm,.stage .head{transition:none}.stage .eyes{animation:none}.intro.s-env .env{animation:none}}
 .petal{animation:fall 16s linear infinite}
 @keyframes fall{from{transform:translate(0,-30px) rotate(0)}to{transform:translate(40px,540px) rotate(320deg)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.petal{animation:none;display:none}.gal figure{transition:none}}
@@ -399,13 +418,72 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 </div>
 <script>
 {
+ const OL='#3b1a14',SK='#f9d5bd',SKD='#e9ad92',HB='#6e3b26',HBL='#9a5a3a',HG='#2a1712';
+ const limb=(d,c,w)=>`<path d="${d}" stroke="${OL}" stroke-width="${w+3}" stroke-linecap="round" fill="none"/><path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+ const hand=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.4" fill="${SK}" stroke="${OL}" stroke-width="1.5"/>`;
+ const eyes=(y,lash)=>{const e=x=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="7.6" fill="#2b1410"/><ellipse cx="${x}" cy="${y+2.4}" rx="4.6" ry="4.6" fill="#6b3a26"/><circle cx="${x+2}" cy="${y-3}" r="2.7" fill="#fff"/><circle cx="${x-2.3}" cy="${y+3.3}" r="1.2" fill="#fff"/>`;
+   const lL=`<path d="M-17.5 ${y-5.5} l-3.6 -2.4 M-18.4 ${y-2} l-3.8 -.4" stroke="${OL}" stroke-width="1.6" stroke-linecap="round"/>`,lR=`<path d="M17.5 ${y-5.5} l3.6 -2.4 M18.4 ${y-2} l3.8 -.4" stroke="${OL}" stroke-width="1.6" stroke-linecap="round"/>`;
+   if(lash)return `<g class="eyes keep">${e(-12)}${lL}</g><g class="eyes">${e(12)}${lR}</g><g class="happy"><path d="M6 ${y+1} q6 -8 12 0" stroke="${OL}" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M18 ${y-1} l3.6 -2 M18.4 ${y+1.6} l3.8 .4" stroke="${OL}" stroke-width="1.6" stroke-linecap="round"/></g>`;
+   return `<g class="eyes">${e(-12)}${e(12)}</g><g class="happy"><path d="M-18 ${y+1} q6 -8 12 0 M6 ${y+1} q6 -8 12 0" stroke="${OL}" stroke-width="2.4" stroke-linecap="round" fill="none"/></g>`};
+ const cheeks=y=>`<ellipse cx="-20" cy="${y}" rx="6.5" ry="3.8" fill="#ff8fa3" opacity=".5"/><ellipse cx="20" cy="${y}" rx="6.5" ry="3.8" fill="#ff8fa3" opacity=".5"/><path d="M-23 ${y-1} l-1.6 2.6 M-19.5 ${y-1} l-1.6 2.6 M-16 ${y-1} l-1.6 2.6 M17 ${y-1} l-1.6 2.6 M20.5 ${y-1} l-1.6 2.6 M24 ${y-1} l-1.6 2.6" stroke="#e86b80" stroke-width="1" stroke-linecap="round" opacity=".6"/>`;
+ const rz=(x,y,r,c,d)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${OL}" stroke-width="1.2"/><path d="M${x-r*.45} ${y} a${r*.45} ${r*.45} 0 1 1 ${r*.6} ${r*.2}" stroke="${d}" fill="none" stroke-width="1"/>`;
+ const dots=(pts)=>pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.3" fill="#fff" stroke="#c9b8a8" stroke-width=".4"/>`).join('');
+ const bow=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 Q-14 -12 -16 -2 Q-14 8 0 0Z M0 0 Q14 -12 16 -2 Q14 8 0 0Z M-1 1 Q-6 10 -9 16 M1 1 Q6 10 9 16" fill="#fffdfb" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle r="2.6" fill="#fffdfb" stroke="${OL}" stroke-width="1.3"/></g>`;
+ const leg=(x,c)=>`<g transform="translate(${x} 194)"><g class="leg ${c}"><path d="M-5.5 0 H5.5 V27 H-5.5Z" fill="#3a0c18" stroke="${OL}" stroke-width="1.6"/><path d="M-7 25 H6 Q12 25 12 30 V33 H-7Z" fill="#120307" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 28 h6" stroke="#fff" stroke-opacity=".4" stroke-width="1.4" stroke-linecap="round"/></g></g>`;
+ /* groom: on the left, walks in from the left; inner (right-hand) arm reaches to the bride */
+ const groom=j=>`<g class="bob"><ellipse cx="0" cy="229" rx="28" ry="4.5" fill="#1a0207" opacity=".3"/>${leg(-7,'l1')}${leg(7,'l2')}
+${limb('M-17 152 Q-24 166 -22 180','#6b1426',8)}${hand(-22,184)}
+<path d="M-19 149 Q-22 175 -19 198 H19 Q22 175 19 149 Q0 142 -19 149Z" fill="url(#suitG)" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-7 145 L0 170 L7 145Z" fill="#fffaf8" stroke="${OL}" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M-2.6 150 H2.6 L2 153 H-2Z M-2 153 L-3 168 L0 172 L3 168 L2 153Z" fill="#a3172f" stroke="${OL}" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M-7 145 L0 170 L-13 157Z M7 145 L0 170 L13 157Z" fill="#4a0d1a" stroke="${OL}" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="0" cy="182" r="1.8" fill="#2a0810"/><circle cx="0" cy="190" r="1.8" fill="#2a0810"/>
+<path d="M-9 168 l-4 6" stroke="#6f8a5c" stroke-width="2" stroke-linecap="round"/>${rz(-11,163,4.6,'#a3172f','#5e0a18')}${dots([[-16,160],[-15,166],[-7,160]])}
+<g class="head"><rect x="-5" y="136" width="10" height="11" fill="${SK}" stroke="${OL}" stroke-width="1.5"/>
+<circle cx="-31" cy="114" r="6" fill="${SK}" stroke="${OL}" stroke-width="1.8"/><circle cx="31" cy="114" r="6" fill="${SK}" stroke="${OL}" stroke-width="1.8"/><path d="M-32 112 q2 2 0 4 M32 112 q-2 2 0 4" stroke="${SKD}" fill="none"/>
+<circle cx="0" cy="110" r="31" fill="${SK}" stroke="${OL}" stroke-width="2"/>
+<path d="M-31 106 Q-34 86 -26 80 L-26 100Z M31 106 Q34 86 26 80 L26 100Z" fill="#7a5a4c" opacity=".55"/>
+<path d="M-27 102 Q-32 74 -8 70 Q8 62 26 72 Q34 80 30 100 Q26 88 16 84 Q2 92 -12 86 Q-20 90 -27 102Z" fill="${HG}" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-22 80 Q-6 62 20 66 Q30 70 32 80 Q20 70 4 74 Q-10 74 -22 80Z" fill="${HG}" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M-12 75 Q2 68 16 70 M-16 82 Q-4 77 8 78" stroke="#fff" stroke-opacity=".3" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M-20 101 q6 -4 12 -1 M8 100 q6 -3 12 1" stroke="${HG}" stroke-width="3" stroke-linecap="round" fill="none"/>
+${eyes(113,0)}${cheeks(124)}<path d="M1 118 q1.6 2.6 -1.2 3" stroke="${SKD}" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+<path d="M-7 126 Q0 132 7 126" stroke="${OL}" stroke-width="2" stroke-linecap="round" fill="none"/></g>
+<g transform="translate(16 152)"><g class="arm armG"${j?' transform="rotate(-40)"':''}>${limb('M0 0 L0 26','#6b1426',8)}${hand(0,30)}</g></g></g>`;
+ /* bride: on the right, walks in from the right; inner (left-hand) arm reaches to the groom */
+ const bride=j=>`<g class="bob"><ellipse cx="0" cy="229" rx="44" ry="4.5" fill="#1a0207" opacity=".3"/>
+<path d="M14 92 Q60 140 52 224 Q32 222 18 156Z" fill="#fff" opacity=".6" stroke="#ead2ce" stroke-width="1"/>
+<path d="M-15 162 Q-42 196 -46 224 Q0 236 46 224 Q42 196 15 162Z" fill="url(#dressG)" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-6 170 Q-16 200 -22 228 M6 170 Q14 200 18 228 M0 172 V230" stroke="#e8cfc9" stroke-width="1.4" fill="none"/>
+<path d="M-44 222 ${'q4 5 8 0 '.repeat(11)}" fill="none" stroke="#e6cbc5" stroke-width="1.6"/>
+<path d="M-12 140 Q0 136 12 140 L13 152 H-13Z" fill="${SK}" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M-14 151 Q-7 146 0 151 Q7 146 14 151 L15 165 H-15Z" fill="#fffdfb" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+${bow(-15,147,.62)}${bow(15,147,.62)}
+<g transform="translate(-14 150)"><g class="arm armB"${j?' transform="rotate(40)"':''}>${limb('M0 0 L0 26',SK,5.5)}${hand(0,29)}</g></g>
+${limb('M13 152 Q18 166 8 172',SK,5.5)}
+<g transform="translate(6 176)"><path d="M-2 4 L-5 20 M2 4 L4 20" stroke="#7a1022" stroke-width="3" stroke-linecap="round"/><path d="M0 6 q-7 4 -10 12 M0 6 q7 4 9 12" stroke="#a3172f" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M-13 0 q-6 -1 -8 -6 M13 -1 q6 0 8 -6" stroke="#6f8a5c" stroke-width="3" stroke-linecap="round" fill="none"/>
+${rz(-7,0,5.6,'#f6c9c4','#d98c8c')}${rz(6,1,5.6,'#a3172f','#5e0a18')}${rz(0,-7,6,'#f9d8d3','#d98c8c')}${rz(-11,-7,4.4,'#a3172f','#5e0a18')}${rz(11,-8,4.6,'#f6c9c4','#d98c8c')}${dots([[-14,-1],[14,4],[-4,-14],[6,-14],[16,-4],[-16,-12]])}</g>
+${hand(8,172)}
+<g class="head">
+<path d="M-34 110 Q-38 74 0 72 Q38 74 34 110 Q40 132 34 148 Q30 156 22 152 Q26 140 22 128 L-22 128 Q-26 140 -22 152 Q-30 156 -34 148 Q-40 132 -34 110Z" fill="${HB}" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+${[-1,1].map(k=>`<path d="M${k*36} 140 Q${k*44} 152 ${k*36} 160 Q${k*26} 164 ${k*24} 154 Q${k*30} 156 ${k*30} 148Z" fill="${HB}" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/><path d="M${k*37} 146 Q${k*40} 153 ${k*34} 157" stroke="${HBL}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`).join('')}
+<rect x="-5" y="136" width="10" height="8" fill="${SK}" stroke="${OL}" stroke-width="1.5"/>
+<circle cx="0" cy="112" r="31" fill="${SK}" stroke="${OL}" stroke-width="2"/>
+<path d="M-32 116 Q-34 80 -2 76 Q30 76 33 112 Q28 96 18 90 Q4 98 -8 94 Q-18 102 -26 104 Q-28 110 -32 116Z" fill="${HB}" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-31 112 Q-40 132 -32 148 M31 112 Q40 132 32 148" stroke="${OL}" stroke-width="1.4" fill="none"/>
+<path d="M-22 84 Q-8 78 6 80 M-35 122 Q-38 134 -33 146 M35 122 Q38 134 33 146" stroke="${HBL}" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+${bow(27,90,.75)}<circle cx="21" cy="86" r="1.6" fill="#fff" stroke="#c9b8a8" stroke-width=".5"/><circle cx="17" cy="84" r="1.3" fill="#fff" stroke="#c9b8a8" stroke-width=".5"/>
+<path d="M-19 104 q6 -3 11 -1 M8 103 q6 -2 11 1" stroke="${OL}" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+${eyes(117,1)}${cheeks(128)}<path d="M-1.2 123 q1.2 1 2.4 0" stroke="${SKD}" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+<path d="M-7 129 Q0 138 7 129 Q0 131 -7 129Z" fill="#b8344e" stroke="${OL}" stroke-width="1.4" stroke-linejoin="round"/><path d="M-4 129.6 h8 v1.4 h-8Z" fill="#fff"/><path d="M-3 133 Q0 135.5 3 133" fill="#ff8fa3"/>
+<path d="M31 128 v4" stroke="#d8b26a" stroke-width=".8"/><circle cx="31" cy="134" r="2.4" fill="#fffaf2" stroke="#b9a58a" stroke-width=".8"/></g></g>`;
+ window.rmChibi={bride,groom};
  const heart=(x,y,s,c,k)=>`<g transform="translate(${x} ${y}) scale(${s})"><path class="${k}" d="M0 0 c-10 -14 -32 -4 -20 13 l20 18 l20 -18 c12 -17 -10 -27 -20 -13Z" fill="${c}"/></g>`;
  const st=document.getElementById('stage');
- if(st)st.innerHTML=`<defs><clipPath id="stc"><circle cx="200" cy="136" r="104"/></clipPath><radialGradient id="stg" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff3f0"/><stop offset="1" stop-color="#efb9b3"/></radialGradient></defs>
-<g class="medal"><circle cx="200" cy="136" r="122" fill="#f6d6d3" opacity=".12"/><circle cx="200" cy="136" r="114" fill="none" stroke="url(#goldG)" stroke-width="2.5"/><circle cx="200" cy="136" r="109" fill="none" stroke="url(#goldG)" stroke-width=".8" stroke-dasharray="2 3"/>
-<circle cx="200" cy="136" r="104" fill="url(#stg)"/><g clip-path="url(#stc)"><image href="images/couple.webp" x="78" y="26" width="244" height="244"/></g>
-<path class="tw" d="M82 60 l2 -7 l2 7 l7 2 l-7 2 l-2 7 l-2 -7 l-7 -2Z" fill="#f3dfae"/><path class="tw" style="animation-delay:.8s" d="M330 190 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2Z" fill="#f3dfae"/><path class="tw" style="animation-delay:1.5s" d="M70 200 l1.5 -5 l1.5 5 l5 1.5 l-5 1.5 l-1.5 5 l-1.5 -5 l-5 -1.5Z" fill="#fff6dc"/></g>
-<g class="love">${heart(322,46,.9,'#e8a5a5','')}${heart(292,62,.3,'#f6d6d3','mini m1')}${heart(350,74,.3,'#d8b26a','mini m2')}${heart(330,20,.25,'#f6d6d3','mini m3')}${heart(84,100,.45,'#e8a5a5','mini m2')}</g>`;
+ if(st)st.innerHTML=`<ellipse cx="200" cy="230" rx="190" ry="9" fill="#2a0610" opacity=".5"/><path d="M40 229 H360" stroke="url(#goldG)" stroke-opacity=".7"/>
+<g transform="translate(168 0)"><g class="who groom">${groom(0)}</g></g><g transform="translate(232 0)"><g class="who bride">${bride(0)}</g></g>
+<g class="love">${heart(200,40,1,'#e8a5a5','')}${heart(170,58,.3,'#f6d6d3','mini m1')}${heart(232,50,.3,'#d8b26a','mini m2')}${heart(200,16,.25,'#f6d6d3','mini m3')}</g>`;
  const i=document.getElementById('intro'),b=document.getElementById('envBtn'),h=document.documentElement;let seen=false;
  try{seen=sessionStorage.getItem('rm-opened')==='1'}catch(e){}
  if(seen){i.remove()}else{h.style.overflow='hidden';
@@ -414,8 +492,9 @@ footer svg{width:200px;height:40px;color:var(--gold)}
   const showEnv=()=>{if(i.classList.contains('s-env'))return;timers.forEach(clearTimeout);i.classList.add('s-env');
     document.getElementById('introTitle').textContent="You're invited";document.getElementById('introHint').textContent='Tap the seal to open';setTimeout(()=>b.focus({preventScroll:true}),50)};
   at(300,()=>i.classList.add('s-walk'));
-  at(1600,()=>i.classList.add('s-love'));
-  at(4400,showEnv);
+  at(3300,()=>{i.classList.remove('s-walk');i.classList.add('s-hold')});
+  at(4000,()=>i.classList.add('s-love'));
+  at(5800,showEnv);
   i.addEventListener('click',e=>{if(!i.classList.contains('s-env')){e.preventDefault();showEnv()}});
   i.addEventListener('keydown',e=>{if(!i.classList.contains('s-env')&&(e.key==='Enter'||e.key===' '||e.key==='Escape')){e.preventDefault();showEnv()}});
   i.tabIndex=-1;i.focus({preventScroll:true});
