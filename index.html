@@ -358,13 +358,14 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 @media(max-height:700px){.imono{width:72px;height:72px}.inames span{font-size:44px}.idate b{font-size:38px}}
 @media(prefers-reduced-motion:reduce){.intro.s-card .invcard{animation:none}}
 /* background music (YouTube player, shown while playing) */
-.music{position:fixed;left:14px;bottom:14px;z-index:40;display:flex;align-items:flex-end;gap:10px}
-.mcard{background:#4a0d1a;background-image:var(--grain);padding:6px 6px 5px;border-radius:12px;box-shadow:0 0 0 1px #d8b26a,0 8px 22px rgba(20,2,8,.45)}
+.music{position:fixed;left:8px;bottom:8px;z-index:40}
+.mcard{background:#4a0d1a;padding:2px;border-radius:9px;box-shadow:0 0 0 1px #d8b26a,0 6px 16px rgba(20,2,8,.4)}
 .music:not(.on) .mcard{position:fixed;left:-9999px;top:0}
 .music.audio .mcard{display:none}
 .mcard iframe{width:200px;height:113px;display:block;border:0;border-radius:7px}
-.mcard small{display:block;color:#f6d6d3;font-size:11px;margin-top:4px;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mdisc{width:50px;height:50px;flex:none;border-radius:50%;border:0;padding:0;cursor:pointer;background:none;box-shadow:0 0 0 2px #d8b26a,0 6px 16px rgba(20,2,8,.45)}
+.mdisc{position:relative;display:block;width:44px;height:44px;border-radius:50%;border:0;padding:0;cursor:pointer;background:none;box-shadow:0 0 0 2px #d8b26a,0 4px 12px rgba(20,2,8,.45)}
+.music.on:not(.audio) .mdisc{position:absolute;right:-12px;top:-14px;width:32px;height:32px;z-index:1}
+.music.on:not(.audio) .mdisc::before{content:"";position:absolute;inset:-6px;border-radius:50%}
 .mdisc svg{width:100%;height:100%;display:block}
 .on .mdisc svg{animation:spin 5s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -996,7 +997,7 @@ const initSB=async()=>{loadMsgs();setInterval(loadMsgs,60000);
 </script>
 <div class="music" id="music" hidden>
   <button class="mdisc" id="mdisc" type="button" aria-pressed="false" aria-label="Play our song"><svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="25" fill="#1d0509"/><circle cx="25" cy="25" r="19" fill="none" stroke="#3a1018" stroke-width="1"/><circle cx="25" cy="25" r="15" fill="none" stroke="#3a1018" stroke-width="1"/><circle cx="25" cy="25" r="10" fill="#8f2140"/><circle cx="25" cy="25" r="2" fill="#1d0509"/><path d="M12 14 a16 16 0 0 1 10 -5" stroke="#fff" stroke-opacity=".25" stroke-width="2" fill="none" stroke-linecap="round"/><g class="mp"><path d="M22 19 v12 l9 -6Z" fill="#f6d6d3"/></g><g class="mx"><path d="M28 18 v10.5 a2.6 2.6 0 1 1 -1.6 -2.4 V19.5 l5 -1.2" stroke="#f6d6d3" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></button>
-  <div class="mcard" id="mcard"><div id="ytp"></div><small>♪ Libu-Libong Buwan (Uuwian) · Kyle Raphael</small></div>
+  <div class="mcard" id="mcard"><div id="ytp"></div></div>
 </div>
 <script>
 {const VID='MVrPhW8933U',MP3='music/song.mp3',box=document.getElementById('music'),disc=document.getElementById('mdisc');
