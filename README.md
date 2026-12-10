@@ -14,3 +14,16 @@ A single-page wedding invitation website (`index.html`, no build step) with:
 
 Settings → Pages → Source: "Deploy from a branch" → Branch: `main`, folder `/ (root)`.
 The site will then be live at https://rikitty.github.io/Wedding-Invitation/.
+
+## RSVP and guestbook storage (Supabase)
+
+On GitHub Pages the RSVP form and guestbook save to Supabase (project `wmpjdnsmnkqjritwhzzw`).
+
+- `supabase/schema.sql` creates the `rsvps`, `messages` and `couple_access` tables with row level security on and no direct
+  public access. The site calls only these functions: `submit_rsvp`, `get_my_rsvp`, `post_message`, `list_messages`,
+  `get_my_message` and `couple_rsvps`.
+- The 50-seat limit is enforced in the database (`submit_rsvp`).
+- Guests can read back only their own reply, identified by a random id kept in their browser.
+- The couple sees the full guest list via "For the couple" in the footer, using a passcode stored only as a bcrypt hash.
+- `index.html` needs the project's public anon/publishable key in `SB_KEY`. Never put the database password or the
+  service_role/secret key in this repository.

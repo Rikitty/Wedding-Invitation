@@ -305,6 +305,11 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#9e2a44,#6b1426);border-radius:inherit}
 .meter.over .mtop span:last-child{color:#b3261e;font-weight:500}
 .meter.over .bar i{background:#b3261e}
+.clogin{max-width:520px;margin:0 auto}
+.crow{display:flex;gap:10px;flex-wrap:wrap}
+.crow input{flex:1 1 220px;width:auto}
+.flink{background:none;border:0;color:#f1c6c3;font:inherit;cursor:pointer;padding:8px 2px;min-height:44px}
+.flink:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -523,6 +528,8 @@ ${eyes(118,0)}${cheeks(128)}<path d="M-5 127 Q0 134.5 5 127Z" fill="#7a2a3e"/></
 
 <section class="band guests" id="guests" hidden><div class="wrap">
   <div class="head"><svg><use href="#sprig"/></svg><h2>Guest list</h2><p class="lede">Only you, as the page's owner and editors, can see this section. Guests never see it.</p></div>
+  <form class="clogin" id="cLogin" hidden><label for="cPass">Couple passcode</label><div class="crow"><input id="cPass" type="password" autocomplete="current-password"><button class="btn dark" type="submit">View guest list</button></div><p class="status" id="cStatus" role="status"></p></form>
+  <div id="gContent">
   <div class="gstats" id="gstats"></div>
   <div class="gmeals" id="gmeals"></div>
   <div class="gtools">
@@ -530,9 +537,11 @@ ${eyes(118,0)}${cheeks(128)}<path d="M-5 127 Q0 134.5 5 127Z" fill="#7a2a3e"/></
     <select id="gf" aria-label="Filter replies"><option value="all">All replies</option><option value="yes">Attending</option><option value="no">Declined</option></select>
     <button class="btn dark" id="gcsv" type="button">Download CSV</button>
     <button class="linkbtn" id="gcopy" type="button">Copy for Excel / Sheets</button>
+    <button class="linkbtn" id="gRefresh" type="button" hidden>Refresh</button>
   </div>
   <p class="status" id="gstatus" role="status"></p>
   <div class="scroll"><table class="gt"><thead><tr><th>#</th><th>Name</th><th>Reply</th><th>Guests</th><th>Party members</th><th>Dietary needs</th><th>Replied</th></tr></thead><tbody id="gbody"></tbody></table></div>
+  </div>
 </div></section>
 
 <section class="band" id="know"><div class="wrap">
@@ -580,7 +589,7 @@ ${eyes(118,0)}${cheeks(128)}<path d="M-5 127 Q0 134.5 5 127Z" fill="#7a2a3e"/></
   <svg aria-hidden="true"><use href="#sprig"/></svg>
   <div class="script">Rachelle &amp; Mitch</div>
   <p>12 February 2027 · Quezon City</p>
-  <p style="font-size:14px">Questions: Rachelle, 555-0142 · <a href="#top">Back to top</a></p>
+  <p style="font-size:14px">Questions: Rachelle, 555-0142 · <a href="#top">Back to top</a> <button class="flink" id="coupleBtn" type="button" hidden>· For the couple</button></p>
 </footer>
 
 <script>
@@ -730,22 +739,38 @@ const drawComps=()=>{const n=+$('#rGuests').value,box=$('#companions');box.query
 const syncAtt=()=>{$('#attFields').style.display=att()==='yes'?'':'none'};
 rf.addEventListener('change',e=>{if(e.target.id==='rGuests')drawComps();syncAtt()});drawComps();
 let db=null,uid=null,msgTimer=setTimeout(()=>{if($('#msgs .empty'))$('#msgs').innerHTML='<p class="empty">Messages could not be loaded right now. Please try again later.</p>'},10000);
-const offline=()=>{rs.textContent='Replies can only be saved when you open this page signed in to Claude.';clearTimeout(msgTimer);$('#msgs').innerHTML='<p class="empty">Messages appear here when the page is opened signed in.</p>'};
+const offline=()=>{rs.textContent='Online replies are not available on this copy of the page. Please text Rachelle at 555-0142.';clearTimeout(msgTimer);$('#msgs').innerHTML='<p class="empty">Messages are not available on this copy of the page.</p>'};
+
+/* Supabase backend (used outside Claude, e.g. on GitHub Pages). The key below is the public anon/publishable key, safe to publish. */
+const SB_URL='https://wmpjdnsmnkqjritwhzzw.supabase.co',SB_KEY='';
+const useSB=!window.claude?.use&&!!SB_KEY;
+const rpc=async(fn,args)=>{const hd={'Content-Type':'application/json',apikey:SB_KEY};if(SB_KEY.startsWith('eyJ'))hd.Authorization='Bearer '+SB_KEY;
+  const r=await fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:hd,body:JSON.stringify(args||{})});
+  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+  if(!r.ok)throw new Error(j?.message||'Request failed');return j};
+let tok=null;try{tok=localStorage.getItem('rm-token')}catch(e){}
+if(!tok){tok=crypto.randomUUID?crypto.randomUUID():([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));try{localStorage.setItem('rm-token',tok)}catch(e){}}
+const seatsMsg=m=>{const n=+m[1];return n?`Sorry, only ${n} ${n===1?'seat is':'seats are'} left. Please reduce your number of guests, or text Rachelle at 555-0142.`:'Sorry, all 50 seats are now taken. Please text Rachelle at 555-0142.'};
 
 rf.addEventListener('submit',async e=>{e.preventDefault();rs.className='status';
   const name=$('#rName').value.trim();if(!name){rs.textContent='Please add your name.';$('#rName').focus();return}
-  if(!db){offline();return}
+  if(!db&&!useSB){offline();return}
   const yes=att()==='yes',comps=yes?[...$('#companions').querySelectorAll('input')]:[];
   const miss=comps.find(el=>!el.value.trim());if(miss){rs.textContent='Please add the full name of every guest in your party.';miss.focus();return}
   const rec={name,attending:yes,guests:yes?+$('#rGuests').value:0,companions:comps.map(el=>el.value.trim()),diet:$('#rDiet').value.trim(),at:Date.now()};
   rs.textContent='Sending…';
+  const okMsg=yes?'Thank you! We can\'t wait to celebrate with you.':'Thank you for letting us know. You\'ll be missed.';
+  if(useSB){try{await rpc('submit_rsvp',{p_token:tok,p_name:rec.name,p_attending:rec.attending,p_guests:rec.guests,p_companions:rec.companions,p_diet:rec.diet});rs.className='status ok';rs.textContent=okMsg}
+    catch(err){const m=/SEATS_FULL:(\d+)/.exec(err.message);rs.textContent=m?seatsMsg(m):(/^Please|too long/.test(err.message)?err.message:'Your reply could not be saved. Please try again, or text 555-0142.')}return}
   try{await db.doc('rsvps/'+uid).set(rec);rs.className='status ok';rs.textContent=yes?'Thank you! We can\'t wait to celebrate with you.':'Thank you for letting us know. You\'ll be missed.'}
   catch(err){rs.textContent='Your reply could not be saved. Please try again, or text 555-0142.'}});
 
 mf.addEventListener('submit',async e=>{e.preventDefault();ms.className='status';
   const name=$('#mName').value.trim(),text=$('#mText').value.trim();
   if(!name||!text){ms.textContent='Please add your name and a message.';return}
-  if(!db){offline();ms.textContent='Messages can only be posted when you open this page signed in to Claude.';return}
+  if(!db&&!useSB){offline();ms.textContent='Messages cannot be posted on this copy of the page.';return}
+  if(useSB){ms.textContent='Posting…';try{await rpc('post_message',{p_token:tok,p_name:name,p_body:text});ms.className='status ok';ms.textContent='Posted. You can edit it by posting again.';loadMsgs()}
+    catch(err){ms.textContent='Your message could not be posted. Please try again.'}return}
   ms.textContent='Posting…';
   try{await db.doc('messages/'+uid).set({name,text,at:Date.now()});ms.className='status ok';ms.textContent='Posted. You can edit it by posting again.'}
   catch(err){ms.textContent='Your message could not be posted. Please try again.'}});
@@ -785,7 +810,28 @@ $('#gcopy').onclick=async()=>{const rows=gFiltered();if(!rows.length){gst.textCo
   try{await navigator.clipboard.writeText(toTSV(rows));gst.className='status ok';gst.textContent=`Copied ${rows.length} ${rows.length===1?'reply':'replies'}. Paste into Excel or Google Sheets.`}
   catch(e){gst.className='status';gst.textContent='Copying was blocked here. Use Download CSV instead.'}};
 
+const loadMsgs=()=>rpc('list_messages').then(rows=>renderMsgs({docs:(rows||[]).map(r=>({data:()=>({name:r.name,text:r.body,at:Date.parse(r.created_at)})}))}))
+  .catch(()=>{clearTimeout(msgTimer);$('#msgs').innerHTML='<p class="empty">Messages could not be loaded right now.</p>'});
+let cPass='';
+const loadCouple=async()=>{const rows=await rpc('couple_rsvps',{p_passcode:cPass});
+  renderHost({docs:(rows||[]).map(r=>({data:()=>({name:r.name,attending:r.attending,guests:r.guests,companions:r.companions||[],diet:r.diet,at:Date.parse(r.updated_at)})}))});
+  $('#cLogin').hidden=true;$('#gContent').hidden=false;$('#gRefresh').hidden=false};
+const initSB=async()=>{loadMsgs();setInterval(loadMsgs,60000);
+  $('#coupleBtn').hidden=false;
+  $('#gContent').hidden=!gRows.length;$('#cLogin').hidden=!!gRows.length;
+  $('#coupleBtn').onclick=()=>{$('#guests').hidden=false;$('#guests').scrollIntoView();$('#cPass').focus()};
+  $('#cLogin').addEventListener('submit',async e=>{e.preventDefault();const st=$('#cStatus');st.className='status';st.textContent='Checking…';cPass=$('#cPass').value;
+    try{await loadCouple();st.textContent='';try{sessionStorage.setItem('rm-couple',cPass)}catch(e){}$('#navGuests').hidden=false}
+    catch(err){st.textContent=/BAD_PASSCODE/.test(err.message)?'That passcode is not right.':'Could not load the guest list. Please try again.'}});
+  $('#gRefresh').onclick=async()=>{gst.className='status';gst.textContent='Refreshing…';try{await loadCouple();gst.textContent='Up to date.'}catch(e){gst.textContent='Could not refresh. Please try again.'}};
+  try{const s=sessionStorage.getItem('rm-couple');if(s){cPass=s;$('#guests').hidden=false;await loadCouple()}}catch(e){}
+  try{const r=await rpc('get_my_rsvp',{p_token:tok});if(r){$('#rName').value=r.name||'';rf.querySelector(`input[value=${r.attending?'yes':'no'}]`).checked=true;
+    if(r.guests)$('#rGuests').value=String(r.guests);(r.companions||[]).slice(0,3).forEach((v,i)=>compVals[i]=String(v));$('#companions').innerHTML='';drawComps();$('#rDiet').value=r.diet||'';syncAtt();
+    rs.className='status ok';rs.textContent='We have your reply. Change anything and send again.'}}catch(e){}
+  try{const m=await rpc('get_my_message',{p_token:tok});if(m){$('#mName').value=m.name||'';$('#mText').value=m.body||''}}catch(e){}};
+
 (async()=>{try{
+  if(useSB){await initSB();return}
   if(!window.claude?.use){offline();return}
   const [d,user]=await Promise.all([claude.use('db'),claude.use('user')]);
   if(!d||!user){offline();return}
