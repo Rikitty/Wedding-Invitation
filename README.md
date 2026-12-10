@@ -21,10 +21,11 @@ On GitHub Pages the RSVP form and guestbook save to Supabase (project `wmpjdnsmn
 
 - `supabase/schema.sql` creates the `rsvps`, `messages` and `couple_access` tables with row level security on and no direct
   public access. The site calls only these functions: `submit_rsvp`, `get_my_rsvp`, `post_message`, `list_messages`,
-  `get_my_message` and `couple_rsvps`.
+  `get_my_message`, `couple_rsvps`, `couple_messages` and `couple_delete_message`.
 - The 50-seat limit is enforced in the database (`submit_rsvp`).
 - Guests can read back only their own reply, identified by a random id kept in their browser.
-- The couple sees the full guest list via "For the couple" in the footer, using a passcode stored only as a bcrypt hash.
+- The couple sees the guest list and guestbook messages via "For the couple" in the footer, using a passcode stored only as a bcrypt hash. Messages can be deleted individually or downloaded as CSV.
+- Run `supabase/004_couple_messages.sql` in the Supabase SQL Editor to enable couple message management.
 - `index.html` needs the project's public anon/publishable key in `SB_KEY`. Never put the database password or the
   service_role/secret key in this repository.
 
