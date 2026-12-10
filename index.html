@@ -151,7 +151,8 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 .eflap svg{width:100%;height:100%;display:block}
 .seal{left:50%;top:62%;translate:-50% -50%;width:clamp(62px,15vw,78px);aspect-ratio:1;border-radius:50%;z-index:4;background:radial-gradient(circle at 35% 30%,#a8304c,#5a1020 60%,#3d0a15);color:#f6d6d3;font:clamp(24px,5vw,30px)/1 "Pinyon Script",cursive;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.4),inset 0 0 0 5px rgba(0,0,0,.12);transition:opacity .3s,transform .3s}
 .env:hover .seal{transform:scale(1.06)}
-.stage{width:min(94vw,560px);aspect-ratio:400/260;display:block;filter:drop-shadow(0 10px 18px rgba(20,2,8,.22))}
+.stage{width:min(94vw,560px);aspect-ratio:400/260;display:none;filter:drop-shadow(0 10px 18px rgba(20,2,8,.22))}
+.stage-gif{display:block;width:min(94vw,420px);aspect-ratio:309/307;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(20,2,8,.22))}
 .meet-glow{animation:meetGlow 3s ease-in-out infinite alternate;transform-origin:200px 90px}
 .meet-sparkle{animation:meetTwinkle 2.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
 .meet-sparkle.s2{animation-delay:.7s}.meet-sparkle.s3{animation-delay:1.3s}
@@ -257,7 +258,7 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 .gcard p{margin:0;font-size:14px}
 @media(max-width:760px){.know{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.parents{grid-template-columns:minmax(0,1fr)}.rings{margin:0 auto;order:-1}.pass{grid-template-columns:minmax(0,1fr)}.pstub{border-left:0;border-top:2px dashed #e3b2ae;flex-direction:row;flex-wrap:wrap;justify-content:space-between}.pstub>small:last-child{flex-basis:100%}.bars{height:40px}.pairs{grid-template-columns:minmax(0,1fr)}.pairs span:nth-child(n){text-align:center}}
-@media(prefers-reduced-motion:reduce){.eflap,.eletter,.intro,.sc canvas,.who,.arm,.stage .head{transition:none}.stage .eyes,.meet-glow,.meet-sparkle,.meet-petal{animation:none}.intro.s-env .env{animation:none}}
+@media(prefers-reduced-motion:reduce){.eflap,.eletter,.intro,.sc canvas,.who,.arm,.stage .head{transition:none}.stage{display:block}.stage-gif{display:none}.stage .eyes,.meet-glow,.meet-sparkle,.meet-petal{animation:none}.intro.s-env .env{animation:none}}
 .petal{animation:fall 16s linear infinite}
 @keyframes fall{from{transform:translate(0,-30px) rotate(0)}to{transform:translate(40px,540px) rotate(320deg)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.petal{animation:none;display:none}.gal figure{transition:none}}
@@ -432,6 +433,7 @@ footer svg{width:200px;height:40px;color:var(--gold)}
   <svg class="corner" id="iCornerA" viewBox="0 0 300 300" style="top:-20px;left:-30px" aria-hidden="true"></svg>
   <svg class="corner" id="iCornerB" viewBox="0 0 300 300" style="bottom:-30px;right:-30px;transform:rotate(180deg)" aria-hidden="true"></svg>
   <p class="to" id="introTitle">Rachelle &amp; Mitch</p>
+  <img class="stage-gif" src="images/animated-wedding-aisle-embrace.gif" alt="Animated scene of the couple meeting beneath a flower-covered wedding arch" width="309" height="307">
   <svg class="stage" id="stage" viewBox="0 0 400 260" aria-hidden="true"></svg>
   <button class="env" id="envBtn" aria-label="Open the invitation">
     <span class="eback"></span>

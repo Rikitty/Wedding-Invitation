@@ -4,7 +4,7 @@ Rachelle & Mitch · 12 February 2027 · Quezon City
 
 A single-page wedding invitation website (`index.html`, no build step) with:
 
-- an animated opening: the chibi couple meets beneath a dimensional, flower-covered garden arch, holds hands, and a sealed envelope appears
+- an animated opening: a wedding-aisle embrace GIF plays before the sealed invitation appears
 - save-the-date scratch card, countdown and add-to-calendar links
 - love story, gallery, ceremony & reception details with schedule
 - entourage, travel & FAQ, gift details
