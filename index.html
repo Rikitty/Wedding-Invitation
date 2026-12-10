@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wedding invitation</title>
-<meta name="claude:search" content="A wedding invitation website for Rachelle and Mitch, with a civil ceremony at Quezon City Hall and a reception at Pino Restaurant, that opens from a sealed envelope, with a scratch-to-reveal save the date, add-to-calendar links, their story with a cute chibi couple, a polaroid gallery, illustrated ceremony and reception cards with the day's schedule, an entourage and sponsors list, a boarding-pass travel ticket, a cash gift card, travel and FAQ, an RSVP reply card, a couple-only guest list with a 50-seat counter and CSV export, and a guestbook of messages to the couple. Burgundy and blush pink with gold line art, roses and a floral arch, like a letterpress wedding suite.">
+<meta name="claude:search" content="A wedding invitation website for Rachelle and Mitch, with a civil ceremony at Quezon City Hall and a reception at Pino Restaurant, that opens from a sealed envelope, with a scratch-to-reveal save the date, add-to-calendar links, their story with a cute chibi couple, a polaroid gallery, illustrated ceremony and reception cards with the day's schedule, the parents of the bride and groom, a boarding-pass travel ticket, a cash gift card, travel and FAQ, an RSVP reply card, a couple-only guest list with a 50-seat counter and CSV export, and a guestbook of messages to the couple. Burgundy and blush pink with gold line art, roses and a floral arch, like a letterpress wedding suite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -207,6 +207,7 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 .ent{background:var(--paper);text-align:center}
 .ent h3{font-size:24px;color:var(--gold);margin-bottom:8px}
 .ent p{margin:0}
+.ent .lede{margin:12px auto 0}
 .parents{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);gap:16px;align-items:center;max-width:760px;margin:0 auto}
 .rings{width:120px;color:var(--gold)}
 .sponsors{margin:clamp(28px,4vw,44px) auto 0;max-width:820px;border-block:1px solid var(--line);padding-block:24px}
@@ -408,7 +409,7 @@ ${eyes(118,0)}${cheeks(128)}<path d="M-5 127 Q0 134.5 5 127Z" fill="#7a2a3e"/></
 
 <nav><div class="wrap">
   <a class="mono" href="#top">R &amp; M</a>
-  <div class="links"><a href="#story">Our story</a><a href="#gallery">Gallery</a><a href="#details">Ceremony &amp; reception</a><a href="#entourage">Entourage</a><a href="#rsvp">RSVP</a><a href="#guests" id="navGuests" hidden>Guest list</a><a href="#know">Travel &amp; FAQ</a><a href="#messages">Messages</a></div>
+  <div class="links"><a href="#story">Our story</a><a href="#gallery">Gallery</a><a href="#details">Ceremony &amp; reception</a><a href="#entourage">Parents</a><a href="#rsvp">RSVP</a><a href="#guests" id="navGuests" hidden>Guest list</a><a href="#know">Travel &amp; FAQ</a><a href="#messages">Messages</a></div>
 </div></nav>
 
 <header class="hero" id="top">
@@ -490,15 +491,12 @@ ${eyes(118,0)}${cheeks(128)}<path d="M-5 127 Q0 134.5 5 127Z" fill="#7a2a3e"/></
 </div></section>
 
 <section class="band ent" id="entourage"><div class="wrap">
-  <div class="head"><svg><use href="#sprig"/></svg><h2>The entourage</h2><p class="lede">The family and friends standing beside us. Names shown are samples, ready for yours.</p></div>
+  <div class="head"><svg><use href="#sprig"/></svg><h2>Our parents</h2><p class="lede">With the love and blessing of our parents. Names shown are samples, ready for yours.</p></div>
   <div class="parents">
     <div><h3>Parents of the bride</h3><p>Mr. Daniel Reyes<br>Mrs. Carmela Reyes</p></div>
     <svg class="rings" viewBox="0 0 120 70" aria-hidden="true"><circle cx="46" cy="40" r="24" fill="none" stroke="url(#goldG)" stroke-width="3"/><circle cx="74" cy="40" r="24" fill="none" stroke="url(#goldG)" stroke-width="3"/><path d="M40 10 l6 -8 l6 8 l-6 6Z" fill="url(#goldG)"/></svg>
     <div><h3>Parents of the groom</h3><p>Mr. Antonio Cruz<br>Mrs. Liza Cruz</p></div>
   </div>
-  <div class="sponsors"><h3>Principal sponsors</h3>
-    <div class="pairs" id="sponsors"></div></div>
-  <div class="roles" id="roles"></div>
 </div></section>
 
 <section class="band rsvpband" id="rsvp"><div class="wrap">
@@ -521,7 +519,7 @@ ${eyes(118,0)}${cheeks(128)}<path d="M-5 127 Q0 134.5 5 127Z" fill="#7a2a3e"/></
       <svg class="envelope" id="env" viewBox="0 0 380 250" aria-hidden="true"></svg>
       <div class="note"><h3>Questions?</h3>
         <p>Children are welcome and count toward our 50 seats, so please include them in your number of guests.</p>
-        <p style="margin:0">Call or text Rachelle at 555-0142.</p></div>
+        <p style="margin:0">Call or text Rachelle at +63939 055 1438.</p></div>
     </aside>
   </div>
 </div></section>
@@ -714,12 +712,6 @@ $('#cityhall').innerHTML=sky('cs')+`<circle cx="330" cy="46" r="22" fill="#fff1e
 $('#sched').innerHTML=[['3:00 pm','Ceremony','ring'],['4:00 pm','Photos & cocktails','cam'],['5:30 pm','Buffet dinner','plate'],['7:00 pm','Toasts & first dance','glass'],['7:30 pm','Games & dancing','music'],['9:30 pm','Send-off','spark']]
  .map(([t,n,i])=>`<li><div class="ic"><svg><use href="#i-${i}"/></svg></div><b>${t}</b>${n}</li>`).join('');
 
-/* entourage (sample names) */
-const sponsors=[['Mr. Ramon Villanueva','Mrs. Teresa Villanueva'],['Mr. Eduardo Santos','Mrs. Grace Santos'],['Mr. Jose Mendoza','Mrs. Patricia Mendoza'],['Mr. Arturo Garcia','Mrs. Rosario Garcia']];
-$('#sponsors').innerHTML=sponsors.map(([m,f])=>`<div><span>${m}</span><span>${f}</span></div>`).join('');
-const roles=[['Best man','Paolo Cruz'],['Maid of honor','Bianca Reyes'],['Groomsmen','Marco Lim · Joshua Tan · Carlo Dizon'],['Bridesmaids','Andrea Lopez · Nicole Ramos · Sofia Bautista'],
- ['Candle sponsors','Miguel & Joy Torres'],['Veil sponsors','Ryan & Camille Aquino'],['Cord sponsors','Kevin & Trisha Navarro'],['Bearers','Ring: Lucas · Coin: Ethan · Bible: Noah'],['Flower girls','Ella · Mia · Chloe']];
-$('#roles').innerHTML=roles.map(([r,n])=>`<div><h3>${r}</h3><p>${n.split(' · ').join('<br>')}</p></div>`).join('');
 $('#bars').innerHTML=Array.from({length:26},(_,j)=>`<i style="width:${[1,2,3,1,2][j*7%5]}px"></i>`).join('');
 $('#copyTag').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#tag').textContent);b.textContent='Copied!'}catch(err){b.textContent='Select and copy the tag above'}setTimeout(()=>b.textContent='Copy hashtag',2200)};
 
