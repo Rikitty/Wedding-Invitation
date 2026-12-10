@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wedding invitation</title>
-<meta name="claude:search" content="A wedding invitation website for Rachelle and Mitch, with a civil ceremony at Quezon City Hall and a reception at Pino Restaurant, that opens from a sealed envelope, with a scratch-to-reveal save the date, add-to-calendar links, their story with a cute chibi couple, a polaroid gallery, illustrated ceremony and reception cards with the day's schedule, an entourage and sponsors list, a boarding-pass travel ticket, a cash gift card, travel and FAQ, an RSVP reply card, a couple-only guest list with CSV export, and a guestbook of messages to the couple. Burgundy and blush pink with gold line art, roses and a floral arch, like a letterpress wedding suite.">
+<meta name="claude:search" content="A wedding invitation website for Rachelle and Mitch, with a civil ceremony at Quezon City Hall and a reception at Pino Restaurant, that opens from a sealed envelope, with a scratch-to-reveal save the date, add-to-calendar links, their story with a cute chibi couple, a polaroid gallery, illustrated ceremony and reception cards with the day's schedule, an entourage and sponsors list, a boarding-pass travel ticket, a cash gift card, travel and FAQ, an RSVP reply card, a couple-only guest list with a 50-seat counter and CSV export, and a guestbook of messages to the couple. Burgundy and blush pink with gold line art, roses and a floral arch, like a letterpress wedding suite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -278,9 +278,7 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 .gstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;max-width:900px;margin:0 auto}
 .gstats div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center;font-size:14px;color:var(--soft)}
 .gstats b{display:block;font-family:"Cormorant Garamond",serif;font-size:42px;font-weight:600;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
-.gmeals{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:16px 0 0}
-.gmeals span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;background:var(--bg)}
-.gmeals .lbl{border:0;background:none;color:var(--soft);padding-inline:4px}
+.gmeals{margin:20px 0 0}
 .gtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0 4px}
 .gtools input{flex:1 1 240px;width:auto}
 .gtools select{width:auto;flex:0 0 auto}
@@ -293,6 +291,20 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
 .pill.y{background:#6b1426;color:#fff1ee}.pill.n{background:var(--line);color:var(--ink)}
 @media(max-width:600px){.gt thead{display:none}.gt tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.gt td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 12px;text-align:right}.gt td::before{content:attr(data-l);color:var(--soft);text-align:left;flex:none}.gt td:empty{display:none}.gt .empty{display:block;text-align:center}.gt .empty::before{content:none}.gstats{grid-template-columns:repeat(2,minmax(0,1fr))}.gt td[data-l="#"]{display:none}}
+.seats{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;background:#6b1426;color:#f6d6d3;border-radius:10px;padding:14px 16px;font-size:15px;line-height:1.45}
+.seats b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;color:#fff1ee;line-height:1.15;margin-bottom:2px}
+.seatn{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 1.5px #d8b26a,0 0 0 4px #6b1426,0 0 0 5px #d8b26a;display:grid;place-content:center;text-align:center;font-size:11px;line-height:1}
+.seatn b{font-size:24px;margin:0}
+.attf{display:grid;gap:14px}
+.comps{display:grid;gap:12px;padding:14px;border-left:3px solid #e8a5a5;background:#fdf1ef;border-radius:0 8px 8px 0}
+.comps[hidden]{display:none}
+.meter{max-width:900px;margin:0 auto}
+.mtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--soft);margin-bottom:6px}
+.mtop b{color:var(--ink);font-size:18px}
+.bar{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#9e2a44,#6b1426);border-radius:inherit}
+.meter.over .mtop span:last-child{color:#b3261e;font-weight:500}
+.meter.over .bar i{background:#b3261e}
 </style>
 </head>
 <body>
@@ -460,7 +472,7 @@ ${eyes(118,0)}${cheeks(128)}<path d="M-5 127 Q0 134.5 5 127Z" fill="#7a2a3e"/></
       <img class="scene" src="images/pino.jpg" alt="Pino Restaurant's storefront on Malingap Street" loading="lazy" width="1024" height="712">
       <div class="body"><div class="k">The reception</div><div class="t">5:30 pm</div>
       <h3>Pino Restaurant</h3><p>#39 Malingap Street, UP Teacher's Village, Quezon City</p>
-      <p class="k">Dinner, toasts and dancing until 10 pm.</p>
+      <p class="k">Buffet dinner, toasts and dancing until 10 pm.</p>
       <p><a href="https://www.google.com/maps/search/?api=1&query=Pino+Restaurant+39+Malingap+Street+Teachers+Village+Quezon+City" target="_blank" rel="noopener">Get directions →</a></p></div>
     </article>
   </div>
@@ -485,25 +497,25 @@ ${eyes(118,0)}${cheeks(128)}<path d="M-5 127 Q0 134.5 5 127Z" fill="#7a2a3e"/></
 </div></section>
 
 <section class="band rsvpband" id="rsvp"><div class="wrap">
-  <div class="head"><svg><use href="#sprig"/></svg><h2>RSVP</h2><p class="lede">Please reply by 12 January 2027. You can come back and change your answer any time.</p></div>
+  <div class="head"><svg><use href="#sprig"/></svg><h2>RSVP</h2><p class="lede">Please reply by 12 January 2027. Seating is strictly limited to 50 guests. You can come back and change your answer any time.</p></div>
   <div class="formgrid">
     <form class="reply" id="rsvpForm" novalidate>
       <h3>Kindly reply</h3>
-      <div><label for="rName">Full name</label><input id="rName" autocomplete="name"></div>
+      <div class="seats"><div class="seatn"><b>50</b>seats</div><div><b>Strictly limited seating</b>Our celebration is small and intimate, with only 50 seats. Please reply only for the people named on your invitation.</div></div>
+      <div><label for="rName">Your full name</label><input id="rName" autocomplete="name"></div>
       <div><label>Will you attend?</label>
         <div class="choice"><label><input type="radio" name="att" value="yes" checked> Joyfully accepts</label><label><input type="radio" name="att" value="no"> Regretfully declines</label></div></div>
-      <div class="row2" id="attFields">
-        <div><label for="rGuests">Number of guests</label><select id="rGuests"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
-        <div><label for="rMeal">Dinner choice</label><select id="rMeal"><option>Roast chicken</option><option>Grilled salmon</option><option>Wild mushroom risotto</option><option>Kids' menu</option></select></div>
+      <div id="attFields" class="attf">
+        <div><label for="rGuests">Number of guests, including you</label><select id="rGuests"><option value="1">1 (just me)</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+        <div id="companions" class="comps"></div>
       </div>
-      <div><label for="rDiet">Allergies or dietary needs</label><input id="rDiet" placeholder="Optional"></div>
-      <div><label for="rSong">A song that will get you dancing</label><input id="rSong" placeholder="Optional"></div>
+      <div><label for="rDiet">Allergies or dietary needs</label><input id="rDiet" placeholder="Optional, for anyone in your party"></div>
       <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="btn dark" type="submit">Send my reply</button><span class="status" id="rStatus" role="status"></span></div>
     </form>
     <aside>
       <svg class="envelope" id="env" viewBox="0 0 380 250" aria-hidden="true"></svg>
       <div class="note"><h3>Questions?</h3>
-        <p>Children are warmly welcome. A kids' table with activities will be set up at the reception.</p>
+        <p>Children are welcome and count toward our 50 seats, so please include them in your number of guests.</p>
         <p style="margin:0">Call or text Rachelle at 555-0142.</p></div>
     </aside>
   </div>
@@ -514,13 +526,13 @@ ${eyes(118,0)}${cheeks(128)}<path d="M-5 127 Q0 134.5 5 127Z" fill="#7a2a3e"/></
   <div class="gstats" id="gstats"></div>
   <div class="gmeals" id="gmeals"></div>
   <div class="gtools">
-    <input id="gq" type="search" placeholder="Search names, dietary needs, songs" aria-label="Search the guest list">
+    <input id="gq" type="search" placeholder="Search guest names or dietary needs" aria-label="Search the guest list">
     <select id="gf" aria-label="Filter replies"><option value="all">All replies</option><option value="yes">Attending</option><option value="no">Declined</option></select>
     <button class="btn dark" id="gcsv" type="button">Download CSV</button>
     <button class="linkbtn" id="gcopy" type="button">Copy for Excel / Sheets</button>
   </div>
   <p class="status" id="gstatus" role="status"></p>
-  <div class="scroll"><table class="gt"><thead><tr><th>#</th><th>Name</th><th>Reply</th><th>Guests</th><th>Dinner</th><th>Dietary needs</th><th>Song request</th><th>Replied</th></tr></thead><tbody id="gbody"></tbody></table></div>
+  <div class="scroll"><table class="gt"><thead><tr><th>#</th><th>Name</th><th>Reply</th><th>Guests</th><th>Party members</th><th>Dietary needs</th><th>Replied</th></tr></thead><tbody id="gbody"></tbody></table></div>
 </div></section>
 
 <section class="band" id="know"><div class="wrap">
@@ -545,8 +557,8 @@ ${eyes(118,0)}${cheeks(128)}<path d="M-5 127 Q0 134.5 5 127Z" fill="#7a2a3e"/></
       </div>
     </div>
     <div class="faq">
-      <details open><summary>Can I bring a plus-one?</summary><p>Your invitation names everyone we've saved a seat for. Choose that number in the RSVP, and text Rachelle if you have questions.</p></details>
-      <details><summary>Are children welcome?</summary><p>Yes! A kids' table with activities and a children's menu will be set up at the reception.</p></details>
+      <details open><summary>Can I bring a plus-one?</summary><p>We're keeping the celebration to 50 guests, so we can only welcome the people named on your invitation. Please choose that number in your RSVP and add each guest's name, and text Rachelle if you have questions.</p></details>
+      <details><summary>Are children welcome?</summary><p>Yes, if they're named on your invitation. Children count toward our 50 seats, so please include them in your RSVP.</p></details>
       <details><summary>Is the venue accessible?</summary><p>Let us know in your RSVP if you need help getting around, and we'll make arrangements with both venues.</p></details>
       <details><summary>Can I take photos during the ceremony?</summary><p>We're having an unplugged ceremony, so please keep phones away until we walk back down the aisle. Snap away at the reception!</p></details>
       <details><summary>What if it rains?</summary><p>The ceremony and reception are both indoors, so the celebration goes on rain or shine.</p></details>
@@ -690,7 +702,7 @@ $('#cityhall').innerHTML=sky('cs')+`<circle cx="330" cy="46" r="22" fill="#fff1e
  const e=$('#edeco');if(e)e.innerHTML=ed}
 
 /* schedule */
-$('#sched').innerHTML=[['3:00 pm','Ceremony','ring'],['4:00 pm','Photos & cocktails','cam'],['5:30 pm','Dinner','plate'],['7:00 pm','Toasts & first dance','glass'],['7:30 pm','Games & dancing','music'],['9:30 pm','Send-off','spark']]
+$('#sched').innerHTML=[['3:00 pm','Ceremony','ring'],['4:00 pm','Photos & cocktails','cam'],['5:30 pm','Buffet dinner','plate'],['7:00 pm','Toasts & first dance','glass'],['7:30 pm','Games & dancing','music'],['9:30 pm','Send-off','spark']]
  .map(([t,n,i])=>`<li><div class="ic"><svg><use href="#i-${i}"/></svg></div><b>${t}</b>${n}</li>`).join('');
 
 /* entourage (sample names) */
@@ -711,16 +723,21 @@ $('#env').innerHTML=`<rect x="20" y="70" width="340" height="170" rx="6" fill="#
 /* RSVP + messages */
 const rf=$('#rsvpForm'),mf=$('#msgForm'),rs=$('#rStatus'),ms=$('#mStatus');
 const att=()=>rf.querySelector('input[name=att]:checked').value;
+const compVals=['','',''];
+const drawComps=()=>{const n=+$('#rGuests').value,box=$('#companions');box.querySelectorAll('input').forEach((el,i)=>compVals[i]=el.value);
+  box.innerHTML=Array.from({length:n-1},(_,i)=>`<div><label for="rComp${i+2}">Guest ${i+2}'s full name</label><input id="rComp${i+2}" autocomplete="off"></div>`).join('');
+  box.querySelectorAll('input').forEach((el,i)=>el.value=compVals[i]||'');box.hidden=n<2};
 const syncAtt=()=>{$('#attFields').style.display=att()==='yes'?'':'none'};
-rf.addEventListener('change',syncAtt);
+rf.addEventListener('change',e=>{if(e.target.id==='rGuests')drawComps();syncAtt()});drawComps();
 let db=null,uid=null,msgTimer=setTimeout(()=>{if($('#msgs .empty'))$('#msgs').innerHTML='<p class="empty">Messages could not be loaded right now. Please try again later.</p>'},10000);
 const offline=()=>{rs.textContent='Replies can only be saved when you open this page signed in to Claude.';clearTimeout(msgTimer);$('#msgs').innerHTML='<p class="empty">Messages appear here when the page is opened signed in.</p>'};
 
 rf.addEventListener('submit',async e=>{e.preventDefault();rs.className='status';
   const name=$('#rName').value.trim();if(!name){rs.textContent='Please add your name.';$('#rName').focus();return}
   if(!db){offline();return}
-  const yes=att()==='yes';
-  const rec={name,attending:yes,guests:yes?+$('#rGuests').value:0,meal:yes?$('#rMeal').value:'',diet:$('#rDiet').value.trim(),song:$('#rSong').value.trim(),at:Date.now()};
+  const yes=att()==='yes',comps=yes?[...$('#companions').querySelectorAll('input')]:[];
+  const miss=comps.find(el=>!el.value.trim());if(miss){rs.textContent='Please add the full name of every guest in your party.';miss.focus();return}
+  const rec={name,attending:yes,guests:yes?+$('#rGuests').value:0,companions:comps.map(el=>el.value.trim()),diet:$('#rDiet').value.trim(),at:Date.now()};
   rs.textContent='Sending…';
   try{await db.doc('rsvps/'+uid).set(rec);rs.className='status ok';rs.textContent=yes?'Thank you! We can\'t wait to celebrate with you.':'Thank you for letting us know. You\'ll be missed.'}
   catch(err){rs.textContent='Your reply could not be saved. Please try again, or text 555-0142.'}});
@@ -740,19 +757,19 @@ const renderMsgs=snap=>{clearTimeout(msgTimer);
 let gRows=[];
 const fmtD=t=>t?new Date(+t).toLocaleString(undefined,{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):'';
 const gFiltered=()=>{const q=$('#gq').value.trim().toLowerCase(),f=$('#gf').value;
-  return gRows.filter(r=>(f==='all'||(f==='yes')===!!r.attending)&&(!q||[r.name,r.diet,r.song,r.meal].join(' ').toLowerCase().includes(q)))};
+  return gRows.filter(r=>(f==='all'||(f==='yes')===!!r.attending)&&(!q||[r.name,r.diet,...(r.companions||[])].join(' ').toLowerCase().includes(q)))};
 const renderGuests=()=>{const rows=gFiltered();
-  $('#gbody').innerHTML=rows.length?rows.map((r,i)=>`<tr><td class="n" data-l="#">${i+1}</td><td data-l="Name"><b>${esc(r.name)}</b></td><td data-l="Reply"><span class="pill ${r.attending?'y':'n'}">${r.attending?'Attending':'Declined'}</span></td><td class="n" data-l="Guests">${r.attending?esc(r.guests):'0'}</td><td data-l="Dinner">${esc(r.meal)}</td><td data-l="Dietary needs">${esc(r.diet)}</td><td data-l="Song request">${esc(r.song)}</td><td data-l="Replied" class="nw">${esc(fmtD(r.at))}</td></tr>`).join('')
-   :`<tr><td colspan="8" class="empty">${gRows.length?'No replies match your search.':'No replies yet. They will appear here as guests respond.'}</td></tr>`};
+  $('#gbody').innerHTML=rows.length?rows.map((r,i)=>`<tr><td class="n" data-l="#">${i+1}</td><td data-l="Name"><b>${esc(r.name)}</b></td><td data-l="Reply"><span class="pill ${r.attending?'y':'n'}">${r.attending?'Attending':'Declined'}</span></td><td class="n" data-l="Guests">${r.attending?esc(r.guests):'0'}</td><td data-l="Party members">${(r.attending?(r.companions||[]):[]).map(esc).join('<br>')}</td><td data-l="Dietary needs">${esc(r.diet)}</td><td data-l="Replied" class="nw">${esc(fmtD(r.at))}</td></tr>`).join('')
+   :`<tr><td colspan="7" class="empty">${gRows.length?'No replies match your search.':'No replies yet. They will appear here as guests respond.'}</td></tr>`};
 const renderHost=snap=>{gRows=snap.docs.map(d=>d.data()).filter(Boolean).sort((a,b)=>(b.at||0)-(a.at||0));
   $('#guests').hidden=false;$('#navGuests').hidden=false;
   const yes=gRows.filter(r=>r.attending),heads=yes.reduce((s,r)=>s+(+r.guests||0),0);
-  $('#gstats').innerHTML=[[gRows.length,gRows.length===1?'reply':'replies'],[yes.length,'attending'],[gRows.length-yes.length,'declined'],[heads,'total guests coming']].map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('');
-  const meals={};yes.forEach(r=>{if(r.meal)meals[r.meal]=(meals[r.meal]||0)+1});
-  const me=Object.entries(meals);$('#gmeals').innerHTML=me.length?'<span class="lbl">Dinner choices, by reply:</span>'+me.map(([m,n])=>`<span>${esc(m)} <b>${n}</b></span>`).join(''):'';
+  const left=50-heads;
+  $('#gstats').innerHTML=[[gRows.length,gRows.length===1?'reply':'replies'],[yes.length,'attending'],[gRows.length-yes.length,'declined'],[heads,'guests coming']].map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('');
+  $('#gmeals').innerHTML=`<div class="meter${left<0?' over':''}"><div class="mtop"><span><b>${heads}</b> of 50 seats filled</span><span>${left>=0?left+(left===1?' seat':' seats')+' left':Math.abs(left)+' over the limit'}</span></div><div class="bar"><i style="width:${Math.min(100,heads*2)}%"></i></div></div>`;
   renderGuests()};
 $('#gq').addEventListener('input',renderGuests);$('#gf').addEventListener('change',renderGuests);
-const cols=[['Name',r=>r.name],['Reply',r=>r.attending?'Attending':'Declined'],['Guests',r=>r.attending?(r.guests??''):0],['Dinner',r=>r.meal],['Dietary needs',r=>r.diet],['Song request',r=>r.song],['Replied',r=>fmtD(r.at)]];
+const cols=[['Name',r=>r.name],['Reply',r=>r.attending?'Attending':'Declined'],['Guests',r=>r.attending?(r.guests??''):0],['Party members',r=>r.attending?(r.companions||[]).join('; '):''],['Dietary needs',r=>r.diet],['Replied',r=>fmtD(r.at)]];
 const cell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return v};
 const toCSV=rows=>[cols.map(c=>c[0]),...rows.map(r=>cols.map(c=>cell(c[1](r))))].map(a=>a.map(v=>/[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v).join(',')).join('\r\n');
 const toTSV=rows=>[cols.map(c=>c[0]),...rows.map(r=>cols.map(c=>cell(c[1](r)).replace(/[\t\r\n]+/g,' ')))].map(a=>a.join('\t')).join('\n');
@@ -777,7 +794,7 @@ $('#gcopy').onclick=async()=>{const rows=gFiltered();if(!rows.length){gst.textCo
   db.collection('rsvps').onSnapshot(renderHost,()=>{});
   const mine=await db.doc('rsvps/'+uid).get();
   if(mine.exists){const r=mine.data();$('#rName').value=r.name||'';rf.querySelector(`input[value=${r.attending?'yes':'no'}]`).checked=true;
-    if(r.guests)$('#rGuests').value=String(r.guests);if(r.meal)$('#rMeal').value=r.meal;$('#rDiet').value=r.diet||'';$('#rSong').value=r.song||'';syncAtt();
+    if(r.guests)$('#rGuests').value=String(r.guests);(r.companions||[]).slice(0,3).forEach((v,i)=>compVals[i]=String(v));$('#companions').innerHTML='';drawComps();$('#rDiet').value=r.diet||'';syncAtt();
     rs.className='status ok';rs.textContent='We have your reply. Change anything and send again.'}
   const mm=await db.doc('messages/'+uid).get();
   if(mm.exists){const m=mm.data();$('#mName').value=m.name||'';$('#mText').value=m.text||''}
