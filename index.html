@@ -290,6 +290,14 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 .gt td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .gt td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .gt td.nw{white-space:nowrap}
+.gt td a{color:var(--bur);text-underline-offset:3px}
+:root[data-theme=dark] .gt td a{color:var(--rose)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gt td a{color:var(--rose)}}
+.gdel{background:none;border:1px solid #c98a8a;color:#8f2140;border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:32px;white-space:nowrap}
+.gdel:hover{background:#8f2140;color:#fff1ee;border-color:#8f2140}.gdel:disabled{opacity:.6;cursor:wait}
+:root[data-theme=dark] .gdel{color:var(--rose);border-color:var(--rose)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gdel{color:var(--rose);border-color:var(--rose)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .gt .empty{text-align:center;padding:24px}
 .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
 .pill.y{background:#6b1426;color:#fff1ee}.pill.n{background:var(--line);color:var(--ink)}
@@ -693,7 +701,7 @@ ${eyes(117,1)}${cheeks(128)}<path d="M-1.2 123 q1.2 1 2.4 0" stroke="${SKD}" str
     <button class="linkbtn" id="gRefresh" type="button" hidden>Refresh</button>
   </div>
   <p class="status" id="gstatus" role="status"></p>
-  <div class="scroll"><table class="gt"><thead><tr><th>#</th><th>Name</th><th>Mobile</th><th>Reply</th><th>Guests</th><th>Party members</th><th>Dietary needs</th><th>Replied</th></tr></thead><tbody id="gbody"></tbody></table></div>
+  <div class="scroll"><table class="gt"><thead><tr><th>#</th><th>Name</th><th>Mobile</th><th>Reply</th><th>Guests</th><th>Party members</th><th>Dietary needs</th><th>Replied</th><th class="gdelh"><span class="sr">Delete</span></th></tr></thead><tbody id="gbody"></tbody></table></div>
   </div>
 </div></section>
 
@@ -948,8 +956,8 @@ const fmtD=t=>t?new Date(+t).toLocaleString(undefined,{day:'numeric',month:'shor
 const gFiltered=()=>{const q=$('#gq').value.trim().toLowerCase(),f=$('#gf').value;
   return gRows.filter(r=>(f==='all'||(f==='yes')===!!r.attending)&&(!q||[r.name,r.diet,r.phone,showPhone(r.phone),...(r.companions||[])].join(' ').toLowerCase().includes(q)))};
 const renderGuests=()=>{const rows=gFiltered();
-  $('#gbody').innerHTML=rows.length?rows.map((r,i)=>`<tr><td class="n" data-l="#">${i+1}</td><td data-l="Name"><b>${esc(r.name)}</b></td><td data-l="Mobile" class="nw">${r.phone?`<a href="tel:+${esc(r.phone)}">${esc(showPhone(r.phone))}</a>`:''}</td><td data-l="Reply"><span class="pill ${r.attending?'y':'n'}">${r.attending?'Attending':'Declined'}</span></td><td class="n" data-l="Guests">${r.attending?esc(r.guests):'0'}</td><td data-l="Party members">${(r.attending?(r.companions||[]):[]).map(esc).join('<br>')}</td><td data-l="Dietary needs">${esc(r.diet)}</td><td data-l="Replied" class="nw">${esc(fmtD(r.at))}</td></tr>`).join('')
-   :`<tr><td colspan="8" class="empty">${gRows.length?'No replies match your search.':'No replies yet. They will appear here as guests respond.'}</td></tr>`};
+  $('#gbody').innerHTML=rows.length?rows.map((r,i)=>`<tr><td class="n" data-l="#">${i+1}</td><td data-l="Name"><b>${esc(r.name)}</b></td><td data-l="Mobile" class="nw">${r.phone?`<a href="tel:+${esc(r.phone)}">${esc(showPhone(r.phone))}</a>`:''}</td><td data-l="Reply"><span class="pill ${r.attending?'y':'n'}">${r.attending?'Attending':'Declined'}</span></td><td class="n" data-l="Guests">${r.attending?esc(r.guests):'0'}</td><td data-l="Party members">${(r.attending?(r.companions||[]):[]).map(esc).join('<br>')}</td><td data-l="Dietary needs">${esc(r.diet)}</td><td data-l="Replied" class="nw">${esc(fmtD(r.at))}</td><td data-l="" class="gdelc">${r.id!=null?`<button class="gdel" type="button" data-id="${esc(r.id)}" data-name="${esc(r.name)}" aria-label="Delete the reply from ${esc(r.name)}">Delete</button>`:''}</td></tr>`).join('')
+   :`<tr><td colspan="9" class="empty">${gRows.length?'No replies match your search.':'No replies yet. They will appear here as guests respond.'}</td></tr>`};
 const renderHost=snap=>{gRows=snap.docs.map(d=>d.data()).filter(Boolean).sort((a,b)=>(b.at||0)-(a.at||0));
   $('#guests').hidden=false;$('#navGuests').hidden=false;
   const yes=gRows.filter(r=>r.attending),heads=yes.reduce((s,r)=>s+(+r.guests||0),0);
@@ -957,6 +965,11 @@ const renderHost=snap=>{gRows=snap.docs.map(d=>d.data()).filter(Boolean).sort((a
   $('#gstats').innerHTML=[[gRows.length,gRows.length===1?'reply':'replies'],[yes.length,'attending'],[gRows.length-yes.length,'declined'],[heads,'guests coming']].map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('');
   $('#gmeals').innerHTML=`<div class="meter${left<0?' over':''}"><div class="mtop"><span><b>${heads}</b> of 50 seats filled</span><span>${left>=0?left+(left===1?' seat':' seats')+' left':Math.abs(left)+' over the limit'}</span></div><div class="bar"><i style="width:${Math.min(100,heads*2)}%"></i></div></div>`;
   renderGuests()};
+$('#gbody').addEventListener('click',async e=>{const b=e.target.closest('.gdel');if(!b||!useSB)return;
+  if(!confirm(`Delete the reply from ${b.dataset.name}?\n\nTheir seats will be freed. This cannot be undone.`))return;
+  b.disabled=true;b.textContent='Deleting…';gst.className='status';
+  try{await rpc('couple_delete_rsvp',{p_passcode:cPass,p_id:+b.dataset.id});await loadCouple();loadSeats();gst.className='status ok';gst.textContent=`Deleted the reply from ${b.dataset.name}.`}
+  catch(err){b.disabled=false;b.textContent='Delete';gst.textContent=/BAD_PASSCODE/.test(err.message)?'Your passcode is no longer valid. Please sign in again.':/NOT_FOUND/.test(err.message)?'That reply was already deleted.':'Could not delete that reply. Please try again.';if(/NOT_FOUND/.test(err.message))loadCouple().catch(()=>{})}});
 $('#gq').addEventListener('input',renderGuests);$('#gf').addEventListener('change',renderGuests);
 const cols=[['Name',r=>r.name],['Mobile',r=>showPhone(r.phone)],['Reply',r=>r.attending?'Attending':'Declined'],['Guests',r=>r.attending?(r.guests??''):0],['Party members',r=>r.attending?(r.companions||[]).join('; '):''],['Dietary needs',r=>r.diet],['Replied',r=>fmtD(r.at)]];
 const cell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return v};
@@ -978,7 +991,7 @@ const loadMsgs=()=>rpc('list_messages').then(rows=>renderMsgs({docs:(rows||[]).m
   .catch(()=>{clearTimeout(msgTimer);$('#msgs').innerHTML='<p class="empty">Messages could not be loaded right now.</p>'});
 let cPass='';
 const loadCouple=async()=>{const rows=await rpc('couple_rsvps',{p_passcode:cPass});
-  renderHost({docs:(rows||[]).map(r=>({data:()=>({name:r.name,attending:r.attending,guests:r.guests,companions:r.companions||[],diet:r.diet,phone:r.phone||'',at:Date.parse(r.updated_at)})}))});
+  renderHost({docs:(rows||[]).map(r=>({data:()=>({id:r.id,name:r.name,attending:r.attending,guests:r.guests,companions:r.companions||[],diet:r.diet,phone:r.phone||'',at:Date.parse(r.updated_at)})}))});
   $('#cLogin').hidden=true;$('#gContent').hidden=false;$('#gRefresh').hidden=false};
 const initSB=async()=>{loadMsgs();setInterval(loadMsgs,60000);loadSeats();setInterval(loadSeats,60000);
   $('#coupleBtn').hidden=false;
