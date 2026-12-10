@@ -361,6 +361,7 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 .music{position:fixed;left:14px;bottom:14px;z-index:40;display:flex;align-items:flex-end;gap:10px}
 .mcard{background:#4a0d1a;background-image:var(--grain);padding:6px 6px 5px;border-radius:12px;box-shadow:0 0 0 1px #d8b26a,0 8px 22px rgba(20,2,8,.45)}
 .music:not(.on) .mcard{position:fixed;left:-9999px;top:0}
+.music.audio .mcard{display:none}
 .mcard iframe{width:200px;height:113px;display:block;border:0;border-radius:7px}
 .mcard small{display:block;color:#f6d6d3;font-size:11px;margin-top:4px;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mdisc{width:50px;height:50px;flex:none;border-radius:50%;border:0;padding:0;cursor:pointer;background:none;box-shadow:0 0 0 2px #d8b26a,0 6px 16px rgba(20,2,8,.45)}
@@ -511,7 +512,7 @@ ${eyes(117,1)}${cheeks(128)}<path d="M-1.2 123 q1.2 1 2.4 0" stroke="${SKD}" str
   i.addEventListener('click',e=>{if(!i.classList.contains('s-env')){e.preventDefault();showEnv()}});
   i.addEventListener('keydown',e=>{if(!i.classList.contains('s-env')&&(e.key==='Enter'||e.key===' '||e.key==='Escape')){e.preventDefault();showEnv()}});
   i.tabIndex=-1;i.focus({preventScroll:true});
-  b.addEventListener('click',()=>{if(!i.classList.contains('s-env'))return;if(b.classList.contains('open'))return;b.classList.add('open');window.rmMusic&&window.rmMusic.play();try{sessionStorage.setItem('rm-opened','1')}catch(e){}
+  b.addEventListener('click',()=>{if(!i.classList.contains('s-env'))return;if(b.classList.contains('open'))return;b.classList.add('open');window.rmMusic&&window.rmMusic.start();try{sessionStorage.setItem('rm-opened','1')}catch(e){}
    setTimeout(()=>{i.classList.add('s-card');document.getElementById('introTitle').textContent='';document.getElementById('introHint').textContent='';i.scrollTop=0;setTimeout(()=>document.getElementById('enterBtn').focus({preventScroll:true}),400)},rm?50:1700)});
   document.getElementById('enterBtn').addEventListener('click',()=>{i.classList.add('gone');h.style.overflow='';setTimeout(()=>i.remove(),900)})}}
 </script>
@@ -998,18 +999,31 @@ const initSB=async()=>{loadMsgs();setInterval(loadMsgs,60000);
   <div class="mcard" id="mcard"><div id="ytp"></div><small>♪ Libu-Libong Buwan (Uuwian) · Kyle Raphael</small></div>
 </div>
 <script>
-{const VID='MVrPhW8933U',box=document.getElementById('music'),disc=document.getElementById('mdisc');let yt=null,ready=false,want=false;
+{const VID='MVrPhW8933U',MP3='music/song.mp3',box=document.getElementById('music'),disc=document.getElementById('mdisc');
+ let mode='?',yt=null,ready=false,want=false,stopped=false;
+ const au=new Audio();au.loop=true;au.preload='auto';au.volume=.6;
  const show=on=>{box.classList.toggle('on',on);disc.setAttribute('aria-pressed',on);disc.setAttribute('aria-label',on?'Pause our song':'Play our song')};
- const play=()=>{want=true;show(true);if(ready){try{yt.unMute();yt.setVolume(60);yt.playVideo()}catch(e){}}};
- const pause=()=>{want=false;show(false);if(ready){try{yt.pauseVideo()}catch(e){}}};
- window.rmMusic={play,pause};
+ const play=()=>{want=true;stopped=false;show(true);
+   if(mode!=='yt')au.play().catch(()=>{if(mode==='audio'){want=false;show(false)}});
+   if(mode==='yt'&&ready){try{yt.unMute();yt.setVolume(60);yt.playVideo()}catch(e){}}};
+ const pause=()=>{want=false;stopped=true;show(false);au.pause();if(ready){try{yt.pauseVideo()}catch(e){}}};
+ window.rmMusic={play,pause,start(){if(!stopped&&!want)play()}};
  disc.addEventListener('click',()=>box.classList.contains('on')?pause():play());
- window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytp',{width:200,height:113,videoId:VID,host:'https://www.youtube-nocookie.com',
+ /* the first tap or key press anywhere on the page starts the song (browsers allow sound only after one) */
+ const first=e=>{if(e.target.closest&&e.target.closest('#music'))return;document.removeEventListener('click',first,true);document.removeEventListener('keydown',first,true);window.rmMusic.start()};
+ document.addEventListener('click',first,true);document.addEventListener('keydown',first,true);
+ const loadYT=()=>{
+  window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytp',{width:200,height:113,videoId:VID,host:'https://www.youtube-nocookie.com',
    playerVars:{loop:1,playlist:VID,playsinline:1,rel:0,controls:1},
    events:{onReady:()=>{ready=true;box.hidden=false;if(want)play()},
-     onStateChange:e=>{if(e.data===1){want=true;show(true)}else if(e.data===2){want=false;show(false)}},
+     onStateChange:e=>{if(e.data===1){want=true;show(true)}else if(e.data===2){want=false;stopped=true;show(false)}},
      onError:()=>{box.hidden=true}}})};
- const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';t.async=true;t.onerror=()=>{box.hidden=true;window.rmMusic={play(){},pause(){}}};document.head.appendChild(t)}
+  const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';t.async=true;t.onerror=()=>{box.hidden=true};document.head.appendChild(t)};
+ /* our own audio file plays with no visible player; without it, fall back to the YouTube player */
+ au.addEventListener('loadedmetadata',()=>{mode='audio';box.classList.add('audio');box.hidden=false},{once:true});
+ au.addEventListener('playing',()=>show(true));
+ au.addEventListener('error',()=>{if(mode!=='?')return;mode='yt';loadYT()},{once:true});
+ au.src=MP3}
 </script>
 </body>
 </html>
