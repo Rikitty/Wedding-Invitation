@@ -357,6 +357,19 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 .iplace b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px}
 @media(max-height:700px){.imono{width:72px;height:72px}.inames span{font-size:44px}.idate b{font-size:38px}}
 @media(prefers-reduced-motion:reduce){.intro.s-card .invcard{animation:none}}
+/* background music (YouTube player, shown while playing) */
+.music{position:fixed;left:14px;bottom:14px;z-index:40;display:flex;align-items:flex-end;gap:10px}
+.mcard{background:#4a0d1a;background-image:var(--grain);padding:6px 6px 5px;border-radius:12px;box-shadow:0 0 0 1px #d8b26a,0 8px 22px rgba(20,2,8,.45)}
+.music:not(.on) .mcard{position:fixed;left:-9999px;top:0}
+.mcard iframe{width:200px;height:113px;display:block;border:0;border-radius:7px}
+.mcard small{display:block;color:#f6d6d3;font-size:11px;margin-top:4px;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mdisc{width:50px;height:50px;flex:none;border-radius:50%;border:0;padding:0;cursor:pointer;background:none;box-shadow:0 0 0 2px #d8b26a,0 6px 16px rgba(20,2,8,.45)}
+.mdisc svg{width:100%;height:100%;display:block}
+.on .mdisc svg{animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mdisc .mx{display:none}.on .mdisc .mp{display:none}.on .mdisc .mx{display:inline}
+@media(prefers-reduced-motion:reduce){.on .mdisc svg{animation:none}}
+@media print{.music{display:none}}
 </style>
 </head>
 <body>
@@ -498,7 +511,7 @@ ${eyes(117,1)}${cheeks(128)}<path d="M-1.2 123 q1.2 1 2.4 0" stroke="${SKD}" str
   i.addEventListener('click',e=>{if(!i.classList.contains('s-env')){e.preventDefault();showEnv()}});
   i.addEventListener('keydown',e=>{if(!i.classList.contains('s-env')&&(e.key==='Enter'||e.key===' '||e.key==='Escape')){e.preventDefault();showEnv()}});
   i.tabIndex=-1;i.focus({preventScroll:true});
-  b.addEventListener('click',()=>{if(!i.classList.contains('s-env'))return;if(b.classList.contains('open'))return;b.classList.add('open');try{sessionStorage.setItem('rm-opened','1')}catch(e){}
+  b.addEventListener('click',()=>{if(!i.classList.contains('s-env'))return;if(b.classList.contains('open'))return;b.classList.add('open');window.rmMusic&&window.rmMusic.play();try{sessionStorage.setItem('rm-opened','1')}catch(e){}
    setTimeout(()=>{i.classList.add('s-card');document.getElementById('introTitle').textContent='';document.getElementById('introHint').textContent='';i.scrollTop=0;setTimeout(()=>document.getElementById('enterBtn').focus({preventScroll:true}),400)},rm?50:1700)});
   document.getElementById('enterBtn').addEventListener('click',()=>{i.classList.add('gone');h.style.overflow='';setTimeout(()=>i.remove(),900)})}}
 </script>
@@ -979,6 +992,24 @@ const initSB=async()=>{loadMsgs();setInterval(loadMsgs,60000);
   if(mm.exists){const m=mm.data();$('#mName').value=m.name||'';$('#mText').value=m.text||''}
 }catch(err){offline()}finally{markReady()}})();
 }
+</script>
+<div class="music" id="music" hidden>
+  <button class="mdisc" id="mdisc" type="button" aria-pressed="false" aria-label="Play our song"><svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="25" fill="#1d0509"/><circle cx="25" cy="25" r="19" fill="none" stroke="#3a1018" stroke-width="1"/><circle cx="25" cy="25" r="15" fill="none" stroke="#3a1018" stroke-width="1"/><circle cx="25" cy="25" r="10" fill="#8f2140"/><circle cx="25" cy="25" r="2" fill="#1d0509"/><path d="M12 14 a16 16 0 0 1 10 -5" stroke="#fff" stroke-opacity=".25" stroke-width="2" fill="none" stroke-linecap="round"/><g class="mp"><path d="M22 19 v12 l9 -6Z" fill="#f6d6d3"/></g><g class="mx"><path d="M28 18 v10.5 a2.6 2.6 0 1 1 -1.6 -2.4 V19.5 l5 -1.2" stroke="#f6d6d3" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></button>
+  <div class="mcard" id="mcard"><div id="ytp"></div><small>♪ Libu-Libong Buwan (Uuwian) · Kyle Raphael</small></div>
+</div>
+<script>
+{const VID='MVrPhW8933U',box=document.getElementById('music'),disc=document.getElementById('mdisc');let yt=null,ready=false,want=false;
+ const show=on=>{box.classList.toggle('on',on);disc.setAttribute('aria-pressed',on);disc.setAttribute('aria-label',on?'Pause our song':'Play our song')};
+ const play=()=>{want=true;show(true);if(ready){try{yt.unMute();yt.setVolume(60);yt.playVideo()}catch(e){}}};
+ const pause=()=>{want=false;show(false);if(ready){try{yt.pauseVideo()}catch(e){}}};
+ window.rmMusic={play,pause};
+ disc.addEventListener('click',()=>box.classList.contains('on')?pause():play());
+ window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytp',{width:200,height:113,videoId:VID,host:'https://www.youtube-nocookie.com',
+   playerVars:{loop:1,playlist:VID,playsinline:1,rel:0,controls:1},
+   events:{onReady:()=>{ready=true;box.hidden=false;if(want)play()},
+     onStateChange:e=>{if(e.data===1){want=true;show(true)}else if(e.data===2){want=false;show(false)}},
+     onError:()=>{box.hidden=true}}})};
+ const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';t.async=true;t.onerror=()=>{box.hidden=true;window.rmMusic={play(){},pause(){}}};document.head.appendChild(t)}
 </script>
 </body>
 </html>
