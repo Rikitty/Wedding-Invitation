@@ -311,6 +311,25 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 .crow input{flex:1 1 220px;width:auto}
 .flink{background:none;border:0;color:#f1c6c3;font:inherit;cursor:pointer;padding:8px 2px;min-height:44px}
 .flink:hover{text-decoration:underline}
+.quote{margin:22px 0 0;background:var(--bur);background-image:var(--grain);color:#fff1ee;border-radius:14px;padding:22px 26px;box-shadow:0 8px 22px rgba(74,13,26,.18)}
+.quote p{margin:0}
+.q1{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(20px,2.6vw,24px);line-height:1.3;color:#f6d6d3}
+.q2{font-family:"Pinyon Script",cursive;font-size:clamp(32px,4.6vw,42px);line-height:1.2;color:#f3dca6;margin-top:8px!important}
+.quote figcaption{font-size:14px;color:#e9b9b6;margin-top:8px}
+.chapters{list-style:none;padding:0;margin:clamp(36px,5vw,60px) auto 0;max-width:860px;position:relative}
+.chapters::before{content:"";position:absolute;left:27px;top:30px;bottom:30px;border-left:1.5px dashed var(--gold)}
+.chapters li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:clamp(14px,3vw,28px);margin-bottom:clamp(20px,3vw,30px);position:relative}
+.chapters .ic{width:56px;height:56px;box-shadow:0 0 0 6px var(--bg);position:sticky;top:80px}
+.chapters .ic svg{width:26px;height:26px}
+.cbody{background:var(--paper);background-image:var(--grain);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,32px);box-shadow:0 8px 22px rgba(74,13,26,.08)}
+.cbody p{margin:0 0 12px;max-width:66ch}
+.cbody p:last-child{margin-bottom:0}
+.cnum{font-family:"Pinyon Script",cursive;font-size:30px;line-height:1;color:var(--gold)}
+.cbody h3{font-size:clamp(26px,3.4vw,32px);margin:4px 0 2px}
+.cdate{font-size:14px;color:var(--soft);font-style:italic;margin-bottom:14px}
+.say{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:22px;line-height:1.3;border-left:2px solid var(--gold);padding-left:14px}
+.promise{font-family:"Pinyon Script",cursive;font-size:clamp(38px,6vw,52px);line-height:1.15;text-align:center;margin-top:18px!important;max-width:none!important}
+@media(max-width:600px){.chapters li{grid-template-columns:minmax(0,1fr)}.chapters::before{display:none}.chapters .ic{position:static;margin:0 auto -34px;z-index:1;box-shadow:0 0 0 6px var(--bg)}.cbody{padding-top:44px}.cnum,.cbody h3,.cdate{text-align:center}}
 </style>
 </head>
 <body>
@@ -335,6 +354,8 @@ footer svg{width:200px;height:40px;color:var(--gold)}
   <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
   <symbol id="i-plane" viewBox="0 0 24 24"><path d="M2 13l20-8-6 16-4-6-6 2zM12 15l4-6"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M2 9h20M12 9v12M12 9c-2-4-7-5-7-2s7 2 7 2c2-4 7-5 7-2s-7 2-7 2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a2.5 2.5 0 0 1 0 5h-2M8 3c0 2 2 2 2 4M12 3c0 2 2 2 2 4"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></symbol>
 </defs></svg>
 
@@ -426,7 +447,7 @@ ${eyes(118,0)}${cheeks(128)}<path d="M-5 127 Q0 134.5 5 127Z" fill="#7a2a3e"/></
   </div>
   <div class="count" id="count" aria-live="polite"></div>
   <a class="btn" href="#rsvp">Kindly reply by 12 January</a>
-  <div class="sample">Times, story, entourage and contact details are sample text, ready to replace with yours.</div>
+  <div class="sample">Times, parents' names and contact details are sample text, ready to replace with yours.</div>
 </header>
 
 <section class="band scratch" id="date"><div class="wrap">
@@ -444,18 +465,55 @@ ${eyes(118,0)}${cheeks(128)}<path d="M-5 127 Q0 134.5 5 127Z" fill="#7a2a3e"/></
   </div>
 </div></section>
 
-<section class="band" id="story"><div class="wrap story">
-  <svg class="portrait" id="portrait" viewBox="0 0 400 400" role="img" aria-label="Illustration of Rachelle and Mitch"></svg>
-  <div>
-    <div class="head"><svg><use href="#sprig"/></svg><h2>Our love story</h2>
-    <p class="lede">We met in a crowded bookshop when we both reached for the last copy of the same novel. Neither of us would give it up, so we shared it over coffee instead. Years later, we're still sharing everything, and we'd love you there as we say "I do".</p></div>
-    <ol class="tlist">
-      <li><div class="ic"><svg><use href="#i-book"/></svg></div><div><b>We met</b><span>The bookshop, the novel and a four-hour coffee.</span></div></li>
-      <li><div class="ic"><svg><use href="#i-home"/></svg></div><div><b>Moved in</b><span>A tiny first apartment with far too many plants.</span></div></li>
-      <li><div class="ic"><svg><use href="#i-ring"/></svg></div><div><b>She said yes</b><span>Mitch proposed on the hill where we watched our first sunrise.</span></div></li>
-      <li><div class="ic"><svg><use href="#i-heart"/></svg></div><div><b>12 February 2027</b><span>Two days before Valentine's, forever begins.</span></div></li>
-    </ol>
+<section class="band" id="story"><div class="wrap">
+  <div class="story">
+    <svg class="portrait" id="portrait" viewBox="0 0 400 400" role="img" aria-label="Illustration of Rachelle and Mitch"></svg>
+    <div>
+      <div class="head"><svg><use href="#sprig"/></svg><h2>Our love story</h2>
+      <p class="lede"><em>From a simple conversation to a lifetime together.</em></p></div>
+      <figure class="quote">
+        <p class="q1">&ldquo;What's something you could talk about for hours?&rdquo;</p>
+        <p class="q2">&ldquo;Let's talk about our future.&rdquo;</p>
+        <figcaption>The question that started it all, and Mitch's reply</figcaption>
+      </figure>
+    </div>
   </div>
+  <ol class="chapters">
+    <li><span class="ic"><svg><use href="#i-chat"/></svg></span><article class="cbody">
+      <div class="cnum">Chapter I</div><h3>Where It All Began</h3><div class="cdate">September 9, 2026</div>
+      <p>Every love story begins somewhere, and ours started with a simple conversation through mutual friends.</p>
+      <p>It all began with one question:</p>
+      <p class="say">&ldquo;What's something you could talk about for hours?&rdquo;</p>
+      <p>To which Mitch replied,</p>
+      <p class="say">&ldquo;Let's talk about our future.&rdquo;</p>
+      <p>What seemed like a playful response turned into the beginning of something beautiful. One conversation led to another, filled with laughter, meaningful exchanges, and a growing curiosity about each other.</p>
+      <p>Little did they know that the future they casually talked about that day would soon become the future they would build together.</p>
+    </article></li>
+    <li><span class="ic"><svg><use href="#i-cup"/></svg></span><article class="cbody">
+      <div class="cnum">Chapter II</div><h3>The First Meeting</h3><div class="cdate">September 13, 2026</div>
+      <p>On a Sunday afternoon, Mitch and Rachelle finally met in person at Sanctuary Café in Maginhawa.</p>
+      <p>Both were a little shy at first, sharing smiles and exchanging stories over a cup of coffee. As the afternoon went on, their nervousness slowly faded, and being together began to feel natural.</p>
+      <p>Not quite ready for their first date to end, they continued their conversation at Bo's Coffee, where Mitch held Rachelle's hand for the very first time.</p>
+      <p>It was a simple gesture, yet one that would become a cherished memory — the beginning of holding each other's hands through every chapter of life.</p>
+    </article></li>
+    <li><span class="ic"><svg><use href="#i-ring"/></svg></span><article class="cbody">
+      <div class="cnum">Chapter III</div><h3>A Promise of Forever</h3><div class="cdate">Our First Monthsary</div>
+      <p>As the days passed, their connection grew deeper. Mitch began asking Rachelle if she was ready for marriage, making his intentions clear from the very beginning. He didn't just want to be part of her present; he wanted to be part of her future.</p>
+      <p>What started as a conversation about forever gradually became a promise.</p>
+      <p>On their first monthsary, Mitch asked Rachelle the most meaningful question of their journey together — to become his wife and share a lifetime with him.</p>
+      <p>It was a moment filled with love, happiness, and the beautiful certainty of choosing one another.</p>
+      <p>And with a heart full of love, Rachelle said <strong>yes</strong>.</p>
+    </article></li>
+    <li><span class="ic"><svg><use href="#i-heart"/></svg></span><article class="cbody">
+      <div class="cnum">Chapter IV</div><h3>The Beginning of Our Forever</h3><div class="cdate">February 12, 2027</div>
+      <p>From their first conversation to their first coffee date, from holding hands to making a promise of forever, every little moment has led them here.</p>
+      <p>On February 12, 2027, Mitch and Rachelle will finally tie the knot, beginning a new chapter as husband and wife.</p>
+      <p>Their journey is a reminder that love is not always measured by how long two people have known each other, but by the sincerity of their intentions, the commitment they share, and their willingness to choose each other every day.</p>
+      <p>What once began with the words <em>&ldquo;Let's talk about our future&rdquo;</em> will now become a lifetime of living that future together.</p>
+      <p>And this time, forever is no longer just a conversation.</p>
+      <p class="promise">It is their promise.</p>
+    </article></li>
+  </ol>
 </div></section>
 
 <section class="band galband" id="gallery"><div class="wrap">
@@ -661,12 +719,10 @@ tick();setInterval(tick,30000);
 
 /* gallery */
 const scenes=[
- ['The bookshop','Where it all began','#f6d6d3','#e8a5a5','#9e2a44','shelves'],
- ['First road trip','Along the coast','#f9d9c8','#f6d6d3','#7a3a52','sea'],
- ['Sunday picnics','Our favourite park','#fbe9e7','#f6d6d3','#7d8f6a','hills'],
- ['The proposal','Sunrise on the hill','#f7c1a8','#e8a5a5','#6b1426','sun'],
- ['City lights','New Year together','#3d0a15','#6b1426','#c9a15a','city'],
- ['Forever begins','12 February 2027','#f6d6d3','#fff1ee','#6b1426','heart']];
+ ['Sanctuary Café','Our first meeting · Sep 13, 2026','#f6d6d3','#e8a5a5','#9e2a44','shelves'],
+ ["Bo's Coffee",'Where we first held hands','#3d0a15','#6b1426','#c9a15a','city'],
+ ['She said yes','Our first monthsary','#f7c1a8','#e8a5a5','#6b1426','sun'],
+ ['Forever begins','February 12, 2027','#f6d6d3','#fff1ee','#6b1426','heart']];
 $('#gal').innerHTML=scenes.map(([cap,sub,c1,c2,c,k],i)=>{
  const ny=k==='city';
  let g=`<defs><linearGradient id="s${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="400" height="500" fill="url(#s${i})"/>`;
