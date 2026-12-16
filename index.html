@@ -87,8 +87,8 @@ nav .links a:hover{color:#fff}
 .card .t{font-family:"Cormorant Garamond",serif;font-size:clamp(40px,6vw,54px);font-weight:600;color:var(--gold);line-height:1;white-space:nowrap;margin:4px 0 8px}
 .card p{margin:6px 0}
 .card a{color:var(--ink);font-weight:500}
-.sched{list-style:none;padding:0;margin:clamp(28px,4vw,44px) 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;position:relative}
-.sched::before{content:"";position:absolute;left:8%;right:8%;top:28px;border-top:1px dashed var(--gold)}
+.sched{list-style:none;padding:0;margin:clamp(28px,4vw,44px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
+.sched::before{content:"";position:absolute;left:12%;right:12%;top:28px;border-top:1px dashed var(--gold)}
 .sched li{text-align:center;position:relative;font-size:15px}
 .sched .ic{width:56px;height:56px;margin:0 auto 10px;box-shadow:0 0 0 5px var(--bg)}
 .sched .ic svg{width:26px;height:26px}
@@ -132,7 +132,7 @@ footer{background:var(--bur2);color:var(--blush);text-align:center;position:rela
 footer .script{font-size:clamp(48px,9vw,72px);color:#fff1ee;line-height:1}
 footer a{color:#f1c6c3}
 footer svg{width:200px;height:40px;color:var(--gold)}
-@media(max-width:860px){.sched{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.sched::before{display:none}}
+@media(max-width:860px){.sched{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.sched::before{display:none}}
 @media(max-width:760px){.story,.formgrid,.cards{grid-template-columns:minmax(0,1fr)}.story .head{text-align:center}.story .head svg,.story .lede{margin-left:auto}.portrait{max-width:320px}}
 @media(max-width:600px){nav .links{gap:14px}nav .links a{font-size:14px}.arch{aspect-ratio:3/4;max-width:420px}.arch .in{inset:22% 15% 10%}.tlist,.row2{grid-template-columns:minmax(0,1fr)}.sched{grid-template-columns:repeat(2,minmax(0,1fr))}.gal figure{flex-basis:76%}.hero .corner{width:150px}.choice{grid-template-columns:minmax(0,1fr)}form.reply h3{font-size:38px}}
 .intro{position:fixed;inset:0;z-index:50;background:radial-gradient(110% 80% at 50% 40%,#80203a,#4a0d1a);display:grid;place-content:center;justify-items:center;gap:22px;padding:16px;transition:opacity .9s,visibility .9s;overflow:hidden}
@@ -254,7 +254,7 @@ footer svg{width:200px;height:40px;color:var(--gold)}
 .gtop .script{font-size:32px;color:#fff1ee}
 .gcard dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:12px 0}
 .gcard dt{font-size:13px;color:#e9b9b6}
-.gcard dd{margin:0;font-weight:500;color:#fff1ee;font-style:italic}
+.gcard dd{margin:0;font-weight:500;color:#fff1ee}
 .gcard p{margin:0;font-size:14px}
 @media(max-width:760px){.know{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.parents{grid-template-columns:minmax(0,1fr)}.rings{margin:0 auto;order:-1}.pass{grid-template-columns:minmax(0,1fr)}.pstub{border-left:0;border-top:2px dashed #e3b2ae;flex-direction:row;flex-wrap:wrap;justify-content:space-between}.pstub>small:last-child{flex-basis:100%}.bars{height:40px}.pairs{grid-template-columns:minmax(0,1fr)}.pairs span:nth-child(n){text-align:center}}
@@ -646,7 +646,7 @@ ${dots([[83,121],[93,128],[118,122],[278,122],[320,124],[309,132]])}
   <p class="revealmsg" id="revealMsg" aria-live="polite"></p>
   <div class="cal">
     <button class="linkbtn" id="revealAll" type="button">Reveal the date</button>
-    <a class="linkbtn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Rachelle%20%26%20Mitch%27s%20wedding&dates=20270212T133000/20270212T220000&location=Quezon%20City%20Hall%2C%20Elliptical%20Road%2C%20Diliman%2C%20Quezon%20City&details=Ceremony%201%3A30%20pm%20at%20Quezon%20City%20Hall.%20Reception%205%3A30%20pm%20at%20AMBAI%20Modern%20Tambayan%2C%20Matahimik%20Street%2C%20Quezon%20City%2C%201101%20Metro%20Manila" target="_blank" rel="noopener">Add to Google Calendar</a>
+    <a class="linkbtn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Rachelle%20%26%20Mitch%27s%20wedding&dates=20270212T133000/20270212T190000&location=Quezon%20City%20Hall%2C%20Elliptical%20Road%2C%20Diliman%2C%20Quezon%20City&details=Ceremony%201%3A30%20pm%20at%20Quezon%20City%20Hall.%20Reception%204%3A00%20pm%20to%207%3A00%20pm%20at%20AMBAI%20Modern%20Tambayan%2C%20Matahimik%20Street%2C%20Quezon%20City%2C%201101%20Metro%20Manila" target="_blank" rel="noopener">Add to Google Calendar</a>
     <a class="linkbtn" href="https://outlook.live.com/calendar/0/deeplink/compose?subject=Rachelle%20%26%20Mitch%27s%20wedding&startdt=2027-02-12T13:30:00&enddt=2027-02-12T22:00:00&location=Quezon%20City%20Hall%2C%20Quezon%20City" target="_blank" rel="noopener">Add to Outlook</a>
   </div>
 </div></section>
@@ -719,10 +719,10 @@ ${dots([[83,121],[93,128],[118,122],[278,122],[320,124],[309,132]])}
       <p><a href="https://www.google.com/maps/search/?api=1&query=Quezon+City+Hall" target="_blank" rel="noopener">Get directions →</a></p></div>
     </article>
     <article class="card">
-      <svg class="scene" id="ambai" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-      <div class="body"><div class="k">The reception</div><div class="t">5:30 pm</div>
+      <img class="scene" src="images/ambai.jpg" alt="Garden terrace at AMBAI Modern Tambayan with hanging greenery and woven lamps" loading="lazy" width="1280" height="720">
+      <div class="body"><div class="k">The reception</div><div class="t">4:00 pm</div>
       <h3>AMBAI Modern Tambayan</h3><p>Matahimik Street, Quezon City, 1101 Metro Manila</p>
-      <p class="k">Buffet dinner, toasts and dancing until 10 pm.</p>
+      <p class="k">Photos and cocktails from 4:00 pm, buffet dinner at 5:30 pm. We wrap up at 7:00 pm.</p>
       <p><a href="https://www.google.com/maps/search/?api=1&query=AMBAI+Modern+Tambayan+Matahimik+Street+1101+Quezon+City+Metro+Manila" target="_blank" rel="noopener">Get directions →</a></p></div>
     </article>
   </div>
@@ -808,7 +808,7 @@ ${dots([[83,121],[93,128],[118,122],[278,122],[320,124],[309,132]])}
       <div class="tile"><div class="ic"><svg><use href="#i-gift"/></svg></div><div><h3>Gifts</h3><p>Your presence is the greatest gift. If you'd like to give something, a cash gift toward our first home would be warmly appreciated.</p></div></div>
       <div class="gcard">
         <div class="gtop"><span class="script">With love</span><span>Cash gift</span></div>
-        <dl><div><dt>E-wallet</dt><dd>To be added</dd></div><div><dt>Bank</dt><dd>To be added</dd></div><div><dt>Account name</dt><dd>To be added</dd></div><div><dt>Account number</dt><dd id="acct">To be added</dd></div></dl>
+        <dl><div><dt>E-wallet</dt><dd>GCash</dd></div><div><dt>Bank</dt><dd>BPI</dd></div><div><dt>GCash number</dt><dd>09390551438</dd></div><div><dt>Account number</dt><dd id="acct">0886447796</dd></div><div><dt>Account name</dt><dd>Rachelle Perez</dd></div><div><dt>Account name</dt><dd>Rachelle Perez</dd></div></dl>
         <p>Envelopes are also welcome at the reception's gift table.</p>
       </div>
     </div>
@@ -937,17 +937,6 @@ const step=dir=>{const f=gal.querySelector('figure');gal.scrollBy({left:dir*(f.o
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 
-/* reception venue illustration */
-const sky=id=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d6d3"/><stop offset="1" stop-color="#fbe9e7"/></linearGradient></defs><rect width="400" height="200" fill="url(#${id})"/>`;
-const tree=(x,s)=>`<rect x="${x-3}" y="${150-40*s}" width="6" height="${40*s}" fill="#4a2a1a"/><circle cx="${x}" cy="${150-50*s}" r="${26*s}" fill="#7d8f6a"/><circle cx="${x-10*s}" cy="${150-44*s}" r="${16*s}" fill="#5e6e4f"/>`;
-{let bulbs='';for(let i=0;i<13;i++)bulbs+=`<circle cx="${20+i*30}" cy="32" r="4" fill="#fcd98a"/>`;
-let awn='';for(let i=0;i<12;i++)awn+=`<path d="M${80+i*20} 84 h20 v14 a10 8 0 0 1 -20 0Z" fill="${i%2?'#fffaf8':'#9e2a44'}"/>`;
-$('#ambai').innerHTML=sky('rs')+`<rect x="88" y="52" width="224" height="110" fill="#fbeee9"/><rect x="82" y="46" width="236" height="8" fill="#6b1426"/>
-<text x="200" y="76" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="20" font-weight="600" letter-spacing="5" fill="#6b1426">AMBAI</text>
-<rect x="104" y="112" width="62" height="34" fill="#fcd98a" stroke="#6b1426" stroke-width="3"/><path d="M135 112 v34" stroke="#6b1426" stroke-width="2"/><rect x="234" y="112" width="62" height="34" fill="#fcd98a" stroke="#6b1426" stroke-width="3"/><path d="M265 112 v34" stroke="#6b1426" stroke-width="2"/>
-<rect x="182" y="110" width="36" height="52" fill="#4a0d1a"/><circle cx="211" cy="138" r="2" fill="#d8b26a"/>${awn}
-<path d="M0 160 Q200 150 400 160 V200 H0Z" fill="#c9d1b6"/>${bulbs}<path d="M0 27 H400" stroke="#86505b" stroke-width="1.2"/>`+tree(40,1.1)+tree(362,1.2)+
-`<g filter="url(#soft)">${leaf(172,168,20,200)}${leaf(228,168,20,-20)}${rose(172,170,8,'#e8a5a5')}${rose(228,170,8,'#9e2a44')}</g>`}
 /* envelope decoration */
 {let ed=`<rect x="7" y="7" width="286" height="186" rx="4" fill="none" stroke="url(#goldG)" stroke-width="1.4"/><rect x="12" y="12" width="276" height="176" rx="3" fill="none" stroke="url(#goldG)" stroke-width=".6" stroke-dasharray="2 3"/><path d="M3 3 L150 121 L297 3" fill="none" stroke="url(#goldG)" stroke-width="1.6"/>`;
  for(let t=.07;t<.95;t+=.05)ed+=`<circle cx="${(3+t*147).toFixed(1)}" cy="${(9+t*118).toFixed(1)}" r="1.3" fill="#fffaf2"/><circle cx="${(297-t*147).toFixed(1)}" cy="${(9+t*118).toFixed(1)}" r="1.3" fill="#fffaf2"/>`;
@@ -961,7 +950,7 @@ $('#ambai').innerHTML=sky('rs')+`<rect x="88" y="52" width="224" height="110" fi
  const e=$('#edeco');if(e)e.innerHTML=ed}
 
 /* schedule */
-$('#sched').innerHTML=[['1:30 pm','Ceremony','ring'],['4:00 pm','Photos & cocktails','cam'],['5:30 pm','Buffet dinner','plate'],['7:00 pm','Toasts & first dance','glass'],['7:30 pm','Games & dancing','music'],['9:30 pm','Send-off','spark']]
+$('#sched').innerHTML=[['1:30 pm','Ceremony','ring'],['4:00 pm','Photos & cocktails','cam'],['5:30 pm','Buffet dinner','plate'],['7:00 pm','Send-off','spark']]
  .map(([t,n,i])=>`<li><div class="ic"><svg><use href="#i-${i}"/></svg></div><b>${t}</b>${n}</li>`).join('');
 
 $('#bars').innerHTML=Array.from({length:26},(_,j)=>`<i style="width:${[1,2,3,1,2][j*7%5]}px"></i>`).join('');
